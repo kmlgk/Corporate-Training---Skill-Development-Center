@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("northbridge_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var d = localStorage.getItem("northbridge_dir");
+      if (d) {
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("lang", d === "rtl" ? "ar" : "en");
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>HR Dashboard — Northbridge Training Group</title>
+<meta name="description" content="Northbridge HR Portal — enrol employees into training batches, track attendance and completion, download certificates and view the training calendar." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F2A93B'/%3E%3Ctext x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='Georgia'%3EN%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: "#0F3D2E", dark: "#0A2E22" },
+          coral: { DEFAULT: "#F2A93B", dark: "#D98F1F" },
+          cream: "#FAF7F2",
+        },
+        fontFamily: { display: ["Fraunces", "serif"], sans: ["Inter", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-cream text-navy antialiased">
+<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-coral z-[60]" style="width:0%" aria-hidden="true"></div>
+<a href="#dashboard-main" class="skip-link">Skip to main content</a>
+
+<div class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+  <!-- SIDEBAR -->
+  <aside class="hidden lg:flex flex-col bg-navy text-white h-screen sticky top-0 px-6 py-8">
+    <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Northbridge Training Group — home">
+      <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-10 h-10 rounded-lg object-contain" />
+      <span class="flex flex-col leading-tight">
+        <span class="font-display font-bold text-base text-white">Northbridge</span>
+        <span class="text-[9px] tracking-[0.2em] uppercase text-white/50">HR Portal</span>
+      </span>
+    </a>
+
+    <nav aria-label="Dashboard" class="mt-10 flex flex-col gap-1">
+      <button type="button" data-dash-link="overview" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/80 border-l-4 border-transparent hover:bg-white/5 transition-colors text-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9zM14 20h6v-9h-6v9zM14 4v4h6V4h-6zM4 20h6v-4H4v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Overview
+      </button>
+      <button type="button" data-dash-link="enroll" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/80 border-l-4 border-transparent hover:bg-white/5 transition-colors text-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M22 11h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Enroll Employee
+      </button>
+      <button type="button" data-dash-link="progress" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/80 border-l-4 border-transparent hover:bg-white/5 transition-colors text-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Employee Progress
+      </button>
+      <button type="button" data-dash-link="calendar" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/80 border-l-4 border-transparent hover:bg-white/5 transition-colors text-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Training Calendar
+      </button>
+      <button type="button" data-dash-link="certificates" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/80 border-l-4 border-transparent hover:bg-white/5 transition-colors text-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Certificates
+      </button>
+    </nav>
+
+    <div class="mt-auto pt-6 border-t border-white/10">
+      <div class="flex items-center gap-2 mb-4">
+        <button type="button" data-theme-toggle class="icon-btn icon-btn-inverse" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" data-dir-toggle class="icon-btn icon-btn-inverse" aria-label="Toggle right-to-left layout" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 16l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <a href="index.html" class="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to main website
+      </a>
+      <button type="button" id="dash-logout-btn" class="mt-4 w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-white/10 hover:bg-coral px-4 py-2.5 rounded-full transition-colors">
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP BAR -->
+  <div class="lg:hidden sticky top-0 z-40 bg-navy text-white">
+    <div class="flex items-center justify-between px-4 h-16">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Northbridge Training Group — home">
+        <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-9 h-9 rounded-lg object-contain" />
+        <span class="font-display font-bold text-sm">Northbridge HR</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="icon-btn icon-btn-inverse" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg data-icon-moon class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="dash-mobile-menu-btn" class="p-2" aria-label="Toggle dashboard menu" aria-controls="dash-mobile-menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="dash-mobile-menu" class="hidden border-t border-white/10 px-4 py-3 flex flex-col gap-1">
+      <button type="button" data-dash-link="overview" class="text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10">Overview</button>
+      <button type="button" data-dash-link="enroll" class="text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10">Enroll Employee</button>
+      <button type="button" data-dash-link="progress" class="text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10">Employee Progress</button>
+      <button type="button" data-dash-link="calendar" class="text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10">Training Calendar</button>
+      <button type="button" data-dash-link="certificates" class="text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10">Certificates</button>
+      <a href="index.html" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-white/60 hover:bg-white/10">Back to main website</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="dashboard-main" class="px-4 sm:px-8 py-8 sm:py-10 max-w-6xl">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">HR &amp; Training Manager Portal</p>
+        <h1 id="dash-section-heading" tabindex="-1" class="font-display font-semibold text-2xl sm:text-3xl text-navy mt-1 outline-none">Welcome back, <span id="dash-welcome-name">HR Manager</span></h1>
+      </div>
+      <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-5 py-2.5 rounded-full transition-colors">Need help? Contact support</a>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section data-dash-section="overview">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-navy/10 p-6">
+          <p class="text-xs font-semibold text-navy/50 uppercase tracking-wide">Total Enrolled</p>
+          <p id="stat-total-enrolled" class="font-display text-3xl font-bold text-navy mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-navy/10 p-6">
+          <p class="text-xs font-semibold text-navy/50 uppercase tracking-wide">Active Batches</p>
+          <p id="stat-active-batches" class="font-display text-3xl font-bold text-navy mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-navy/10 p-6">
+          <p class="text-xs font-semibold text-navy/50 uppercase tracking-wide">Avg. Completion</p>
+          <p id="stat-avg-completion" class="font-display text-3xl font-bold text-navy mt-2">0%</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-navy/10 p-6">
+          <p class="text-xs font-semibold text-navy/50 uppercase tracking-wide">Certificates Issued</p>
+          <p id="stat-certificates" class="font-display text-3xl font-bold text-navy mt-2">0</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-5 mt-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-navy/10 p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-display font-semibold text-lg text-navy">Upcoming batches</h2>
+            <button type="button" data-dash-link="calendar" class="text-xs font-semibold text-coral-dark hover:text-coral">View calendar →</button>
+          </div>
+          <ul id="overview-upcoming-batches" class="divide-y divide-navy/10"></ul>
+        </div>
+        <div class="bg-navy text-white rounded-2xl p-6 flex flex-col">
+          <h2 class="font-display font-semibold text-lg">Quick actions</h2>
+          <button type="button" data-dash-link="enroll" class="mt-4 flex items-center justify-between text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-xl px-4 py-3 transition-colors">Enroll an employee <span class="rtl-flip" aria-hidden="true">→</span></button>
+          <button type="button" data-dash-link="progress" class="mt-3 flex items-center justify-between text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-xl px-4 py-3 transition-colors">Review progress <span class="rtl-flip" aria-hidden="true">→</span></button>
+          <button type="button" data-dash-link="certificates" class="mt-3 flex items-center justify-between text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-xl px-4 py-3 transition-colors">Download certificates <span class="rtl-flip" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENROLL EMPLOYEE -->
+    <section data-dash-section="enroll" class="hidden">
+      <div class="bg-white rounded-2xl border border-navy/10 p-6 sm:p-8 max-w-2xl">
+        <h2 class="font-display font-semibold text-xl text-navy">Enroll an employee</h2>
+        <p class="text-sm text-navy/60 mt-1">Assign an employee to a specific program batch. Seats update immediately.</p>
+
+        <div id="enroll-success" class="hidden mt-5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm rounded-xl p-4" role="status"></div>
+
+        <form id="enroll-form" novalidate class="mt-6 grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="enroll-name" class="block text-sm font-semibold text-navy mb-1.5">Employee name</label>
+            <input id="enroll-name" name="name" type="text" required class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+            <p id="enroll-name-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please enter the employee's name.</p>
+          </div>
+          <div>
+            <label for="enroll-email" class="block text-sm font-semibold text-navy mb-1.5">Employee email</label>
+            <input id="enroll-email" name="email" type="email" required class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+            <p id="enroll-email-error" class="hidden text-xs text-red-600 mt-1" role="alert">Enter a valid email address.</p>
+          </div>
+          <div>
+            <label for="enroll-department" class="block text-sm font-semibold text-navy mb-1.5">Department</label>
+            <select id="enroll-department" name="department" required class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white">
+              <option value="">Select department</option>
+              <option>Sales</option>
+              <option>Customer Support</option>
+              <option>Engineering</option>
+              <option>Marketing</option>
+              <option>Operations</option>
+              <option>HR</option>
+              <option>Finance</option>
+            </select>
+            <p id="enroll-department-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please select a department.</p>
+          </div>
+          <div>
+            <label for="enroll-program" class="block text-sm font-semibold text-navy mb-1.5">Training program</label>
+            <select id="enroll-program" name="program" required class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white"></select>
+            <p id="enroll-program-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please select a program.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="enroll-batch" class="block text-sm font-semibold text-navy mb-1.5">Batch &amp; date</label>
+            <select id="enroll-batch" name="batch" required disabled class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white disabled:bg-navy/5 disabled:text-navy/40"></select>
+            <p id="enroll-batch-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please select a batch.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Enroll Employee</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- EMPLOYEE PROGRESS -->
+    <section data-dash-section="progress" class="hidden">
+      <div class="bg-white rounded-2xl border border-navy/10 p-6 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="font-display font-semibold text-xl text-navy">Employee progress</h2>
+            <p class="text-sm text-navy/60 mt-1">Attendance and module completion across all active programs.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <label class="sr-only" for="progress-search">Search employees</label>
+            <input id="progress-search" type="text" placeholder="Search name or email…" class="rounded-xl border border-navy/15 px-4 py-2.5 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none w-48" />
+            <label class="sr-only" for="progress-program-filter">Filter by program</label>
+            <select id="progress-program-filter" class="rounded-xl border border-navy/15 px-4 py-2.5 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white"></select>
+            <label class="sr-only" for="progress-status-filter">Filter by status</label>
+            <select id="progress-status-filter" class="rounded-xl border border-navy/15 px-4 py-2.5 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white">
+              <option value="">All statuses</option>
+              <option>Not Started</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto table-scroll">
+          <table class="w-full min-w-[820px] text-left">
+            <thead>
+              <tr class="text-xs font-semibold text-navy/50 uppercase tracking-wide border-b border-navy/10">
+                <th scope="col" class="py-3 pr-4">Employee</th>
+                <th scope="col" class="py-3 pr-4">Department</th>
+                <th scope="col" class="py-3 pr-4">Program / Batch</th>
+                <th scope="col" class="py-3 pr-4">Attendance</th>
+                <th scope="col" class="py-3 pr-4">Completion</th>
+                <th scope="col" class="py-3 pr-4">Status</th>
+                <th scope="col" class="py-3 pr-2">Certificate</th>
+              </tr>
+            </thead>
+            <tbody id="progress-table-body"></tbody>
+          </table>
+          <p id="progress-empty" class="hidden text-sm text-navy/50 text-center py-8">No employees match your filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING CALENDAR -->
+    <section data-dash-section="calendar" class="hidden">
+      <div>
+        <h2 class="font-display font-semibold text-xl text-navy">Training calendar</h2>
+        <p class="text-sm text-navy/60 mt-1">All upcoming and in-progress batches across every program.</p>
+      </div>
+      <div id="calendar-list" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section data-dash-section="certificates" class="hidden">
+      <div>
+        <h2 class="font-display font-semibold text-xl text-navy">Certificates</h2>
+        <p class="text-sm text-navy/60 mt-1">Download attendance and completion certificates for employees who finished a program.</p>
+      </div>
+      <div id="certificates-list" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <p id="certificates-empty" class="hidden text-sm text-navy/50 text-center py-8">No certificates issued yet — completed employees will appear here.</p>
+    </section>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-navy/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+  <div class="bg-white rounded-[2rem] max-w-lg w-full p-2">
+    <div id="certificate-print" class="border-4 border-coral/30 rounded-[1.5rem] p-8 sm:p-10 text-center relative">
+      <button type="button" id="cert-close-btn" class="absolute top-4 right-4 text-navy/40 hover:text-navy" aria-label="Close certificate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-14 h-14 rounded-2xl object-contain mx-auto" />
+      <p id="cert-modal-title" class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Certificate of Completion</p>
+      <h3 id="cert-name" class="font-display font-semibold text-3xl text-navy mt-3">—</h3>
+      <p class="text-navy/60 mt-2">has successfully completed</p>
+      <p id="cert-program" class="font-display text-xl font-semibold text-navy mt-1">—</p>
+      <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+        <div><p class="text-navy/50 text-xs">Enrolled</p><p id="cert-date" class="font-semibold text-navy">—</p></div>
+        <div><p class="text-navy/50 text-xs">Attendance</p><p id="cert-attendance" class="font-semibold text-navy">—</p></div>
+      </div>
+      <p class="text-xs text-navy/40 mt-6">Issued by Northbridge Training Group</p>
+    </div>
+    <div class="flex gap-3 p-4">
+      <button type="button" id="cert-print-btn" class="flex-1 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3 rounded-full transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Print / Save as PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

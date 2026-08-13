@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("northbridge_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var d = localStorage.getItem("northbridge_dir");
+      if (d) {
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("lang", d === "rtl" ? "ar" : "en");
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Training Methodology — Northbridge Training Group</title>
+<meta name="description" content="How Northbridge designs, delivers and measures corporate training: diagnostic-first design, practice-heavy delivery and 90-day impact tracking." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F2A93B'/%3E%3Ctext x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='Georgia'%3EN%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: "#0F3D2E", dark: "#0A2E22" },
+          coral: { DEFAULT: "#F2A93B", dark: "#D98F1F" },
+          cream: "#FAF7F2",
+        },
+        fontFamily: { display: ["Fraunces", "serif"], sans: ["Inter", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-cream text-navy antialiased">
+<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-coral z-[60]" style="width:0%" aria-hidden="true"></div>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div id="utility-bar" class="bg-navy text-white/80 text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between">
+    <div class="flex items-center gap-5">
+      <a href="tel:+912233445566" class="flex items-center gap-1.5 hover:text-white transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>+91 22 3344 5566</span>
+      </a>
+      <a href="mailto:hello@northbridgetraining.com" class="hidden sm:flex items-center gap-1.5 hover:text-white transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>hello@northbridgetraining.com</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="hidden md:inline">Mon–Sat, 9:00 AM–7:00 PM IST</span>
+      <a href="dashboard.html" class="inline-flex items-center gap-1.5 font-semibold text-coral hover:text-white transition-colors">Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<header id="site-header" class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-navy/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Northbridge Training Group — home">
+        <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-11 h-11 rounded-xl object-contain" />
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-lg text-navy">Northbridge</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-navy/60">Training Group</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden xl:flex items-center gap-6">
+        <div class="relative nav-item">
+          <button class="flex items-center gap-1 text-sm font-semibold text-navy hover:text-coral transition-colors" data-nav-home-trigger aria-haspopup="true">
+            Home
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full mt-2 w-44 bg-white rounded-2xl shadow-xl border border-navy/10 p-2 grid gap-1">
+            <a data-nav-link href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream transition-colors">Home 1</a>
+            <a data-nav-link href="home-2.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream transition-colors">Home 2</a>
+          </div>
+        </div>
+        <a data-nav-link href="programs.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Programs</a>
+        <a data-nav-link href="methodology.html" class="text-sm font-semibold text-coral transition-colors">Methodology</a>
+        <a data-nav-link href="clients.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Clients</a>
+        <a data-nav-link href="customized-training.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Customized Training</a>
+        <a data-nav-link href="contact.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden xl:flex items-center gap-3">
+        <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 16l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="dashboard.html" class="text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-4 py-2.5 rounded-full transition-colors">Dashboard</a>
+      </div>
+
+      <button id="mobile-menu-btn" class="xl:hidden p-2 text-navy" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-navy/60 z-40 xl:hidden" aria-hidden="true"></div>
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[380px] max-w-full bg-cream shadow-2xl overflow-y-auto xl:hidden">
+    <div class="flex items-center justify-between p-4 border-b border-navy/10">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Northbridge Training Group — home">
+        <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-9 h-9 rounded-lg object-contain" />
+        <span class="font-display font-bold text-navy">Northbridge</span>
+      </a>
+      <button type="button" id="mobile-menu-close-btn" class="p-2 text-navy" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="px-4 py-4 flex flex-col gap-1">
+      <div>
+        <button class="w-full flex items-center justify-between px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white" data-mobile-submenu-btn aria-expanded="false" aria-controls="mobile-home-panel">
+          Home
+          <svg data-chevron class="transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="mobile-home-panel" class="hidden pl-4 flex flex-col">
+          <a data-nav-link href="index.html" class="px-3 py-2 text-sm text-navy/80 hover:text-coral">Home 1</a>
+          <a data-nav-link href="home-2.html" class="px-3 py-2 text-sm text-navy/80 hover:text-coral">Home 2</a>
+        </div>
+      </div>
+      <a data-nav-link href="programs.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Programs</a>
+      <a data-nav-link href="methodology.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Methodology</a>
+      <a data-nav-link href="clients.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Clients</a>
+      <a data-nav-link href="customized-training.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Customized Training</a>
+      <a data-nav-link href="contact.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Contact</a>
+      <div class="flex items-center justify-center gap-3 mt-4">
+        <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 16l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="mt-3">
+        <a href="dashboard.html" class="block text-center text-sm font-semibold text-navy border border-navy/20 px-4 py-3 rounded-full">Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+
+<main id="main-content">
+  <!-- PAGE HEADER -->
+  <section class="relative overflow-hidden py-24 lg:py-32">
+    <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80" alt="" aria-hidden="true" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/88 to-navy"></div>
+    <div class="section-blob w-96 h-96 -top-20 -left-20 bg-coral/25" aria-hidden="true"></div>
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-xs text-white/60 mb-4">
+        <a href="index.html" class="hover:text-coral transition-colors">Home</a> <span aria-hidden="true">/</span> <span class="text-white/85">Methodology</span>
+      </nav>
+      <h1 class="font-display font-semibold text-4xl sm:text-5xl">The Northbridge Method</h1>
+      <p class="mt-4 text-white/75 max-w-2xl mx-auto">A five-phase framework, refined across 400+ corporate engagements, that turns training budgets into measurable capability.</p>
+    </div>
+  </section>
+
+  <!-- VERTICAL TIMELINE -->
+  <section class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">How it works</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Five phases, one accountable process</h2>
+      </div>
+
+      <!-- Desktop: alternating zigzag with center rail -->
+      <div class="hidden lg:block mt-20 relative">
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-navy/15 -translate-x-1/2" aria-hidden="true"></div>
+        <div class="space-y-4">
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-x-8 items-center" data-aos="fade-up">
+            <div class="text-right pb-14">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Diagnose</p>
+              <h3 class="font-display font-semibold text-2xl text-navy mt-2">Skills-gap diagnostic</h3>
+              <p class="text-navy/70 mt-3 ml-auto max-w-md">We start with structured surveys, manager interviews and, where useful, competency assessments — so the curriculum is built on evidence, not assumptions.</p>
+            </div>
+            <span class="relative z-10 w-11 h-11 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm ring-8 ring-cream">1</span>
+            <div></div>
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-x-8 items-center" data-aos="fade-up" data-aos-delay="80">
+            <div></div>
+            <span class="relative z-10 w-11 h-11 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm ring-8 ring-cream">2</span>
+            <div class="pb-14">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Design</p>
+              <h3 class="font-display font-semibold text-2xl text-navy mt-2">Contextual curriculum design</h3>
+              <p class="text-navy/70 mt-3 max-w-md">Case studies, role-plays and simulations are rebuilt around your industry and org structure — a leadership case study for a logistics client looks nothing like one for a bank.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-x-8 items-center" data-aos="fade-up">
+            <div class="text-right pb-14">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Deliver</p>
+              <h3 class="font-display font-semibold text-2xl text-navy mt-2">Practice-heavy facilitation</h3>
+              <p class="text-navy/70 mt-3 ml-auto max-w-md">Senior facilitators run cohorts in-person, virtually or blended, capped at 25 participants, with 40%+ of session time spent on applied practice rather than lecture.</p>
+            </div>
+            <span class="relative z-10 w-11 h-11 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm ring-8 ring-cream">3</span>
+            <div></div>
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-x-8 items-center" data-aos="fade-up" data-aos-delay="80">
+            <div></div>
+            <span class="relative z-10 w-11 h-11 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm ring-8 ring-cream">4</span>
+            <div class="pb-14">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Track</p>
+              <h3 class="font-display font-semibold text-2xl text-navy mt-2">Attendance &amp; completion tracking</h3>
+              <p class="text-navy/70 mt-3 max-w-md">HR and training managers enrol employees into batches and monitor attendance and module completion live through the HR Portal — no spreadsheets, no chasing facilitators.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-x-8 items-center" data-aos="fade-up">
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Measure</p>
+              <h3 class="font-display font-semibold text-2xl text-navy mt-2">90-day impact review</h3>
+              <p class="text-navy/70 mt-3 ml-auto max-w-md">Three months post-completion, we revisit the original KPIs with your L&amp;D team — promotion rates, close rates, error rates — and report what actually moved.</p>
+            </div>
+            <span class="relative z-10 w-11 h-11 rounded-full bg-coral text-white font-display font-bold flex items-center justify-center text-sm ring-8 ring-cream">5</span>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / tablet: numbered stacked cards -->
+      <div class="lg:hidden mt-12 grid sm:grid-cols-2 gap-5">
+        <div class="card-gradient bg-white rounded-2xl p-6" data-aos="fade-up">
+          <span class="w-9 h-9 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm">1</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Diagnose</p>
+          <h3 class="font-display font-semibold text-lg text-navy mt-1">Skills-gap diagnostic</h3>
+          <p class="text-sm text-navy/70 mt-2">Structured surveys, manager interviews and competency assessments — evidence, not assumptions.</p>
+        </div>
+        <div class="card-gradient bg-white rounded-2xl p-6" data-aos="fade-up" data-aos-delay="80">
+          <span class="w-9 h-9 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm">2</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Design</p>
+          <h3 class="font-display font-semibold text-lg text-navy mt-1">Contextual curriculum design</h3>
+          <p class="text-sm text-navy/70 mt-2">Case studies and simulations rebuilt around your industry and org structure, not generic templates.</p>
+        </div>
+        <div class="card-gradient bg-white rounded-2xl p-6" data-aos="fade-up">
+          <span class="w-9 h-9 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm">3</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Deliver</p>
+          <h3 class="font-display font-semibold text-lg text-navy mt-1">Practice-heavy facilitation</h3>
+          <p class="text-sm text-navy/70 mt-2">Cohorts capped at 25, with 40%+ of session time spent on applied practice, not lecture.</p>
+        </div>
+        <div class="card-gradient bg-white rounded-2xl p-6" data-aos="fade-up" data-aos-delay="80">
+          <span class="w-9 h-9 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center text-sm">4</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Track</p>
+          <h3 class="font-display font-semibold text-lg text-navy mt-1">Attendance &amp; completion tracking</h3>
+          <p class="text-sm text-navy/70 mt-2">Live enrolment, attendance and module completion through the HR Portal.</p>
+        </div>
+        <div class="card-gradient bg-white rounded-2xl p-6 sm:col-span-2" data-aos="fade-up">
+          <span class="w-9 h-9 rounded-full bg-coral text-white font-display font-bold flex items-center justify-center text-sm">5</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark mt-4">Measure</p>
+          <h3 class="font-display font-semibold text-lg text-navy mt-1">90-day impact review</h3>
+          <p class="text-sm text-navy/70 mt-2">Three months post-completion, we revisit your original KPIs and report what actually moved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="py-16 bg-navy text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div data-aos="fade-up"><p class="font-display text-4xl font-bold"><span data-counter="400" data-counter-suffix="+">0</span></p><p class="text-sm text-white/60 mt-2">Corporate engagements delivered</p></div>
+      <div data-aos="fade-up" data-aos-delay="80"><p class="font-display text-4xl font-bold"><span data-counter="40" data-counter-suffix="%">0</span></p><p class="text-sm text-white/60 mt-2">Session time spent on applied practice</p></div>
+      <div data-aos="fade-up" data-aos-delay="160"><p class="font-display text-4xl font-bold"><span data-counter="25" data-counter-suffix="">0</span></p><p class="text-sm text-white/60 mt-2">Maximum cohort size per batch</p></div>
+      <div data-aos="fade-up" data-aos-delay="240"><p class="font-display text-4xl font-bold"><span data-counter="90" data-counter-suffix=" days">0</span></p><p class="text-sm text-white/60 mt-2">Post-program impact review window</p></div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">The difference</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Generic workshops vs. the Northbridge Method</h2>
+      </div>
+      <div class="mt-14 grid lg:grid-cols-2 gap-6 lg:gap-0 relative" data-aos="fade-up">
+        <div class="hidden lg:flex absolute left-1/2 top-10 -translate-x-1/2 z-10 w-14 h-14 rounded-full bg-cream border-4 border-white shadow-md items-center justify-center font-display font-bold text-navy/40 text-sm">VS</div>
+
+        <div class="rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none bg-white border border-navy/10 lg:border-r-0 p-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-navy/40">The usual approach</p>
+          <h3 class="font-display text-xl font-semibold text-navy/70 mt-2">Generic workshop</h3>
+          <ul class="mt-6 space-y-5">
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-navy/5 text-navy/40 text-xs flex items-center justify-center" aria-hidden="true">✕</span>
+              <div><p class="text-sm font-semibold text-navy/70">Content design</p><p class="text-sm text-navy/50 mt-0.5">Fixed slide deck for every client</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-navy/5 text-navy/40 text-xs flex items-center justify-center" aria-hidden="true">✕</span>
+              <div><p class="text-sm font-semibold text-navy/70">Delivery style</p><p class="text-sm text-navy/50 mt-0.5">Lecture-heavy, one-way</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-navy/5 text-navy/40 text-xs flex items-center justify-center" aria-hidden="true">✕</span>
+              <div><p class="text-sm font-semibold text-navy/70">Progress visibility</p><p class="text-sm text-navy/50 mt-0.5">Attendance sheet, if any</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-navy/5 text-navy/40 text-xs flex items-center justify-center" aria-hidden="true">✕</span>
+              <div><p class="text-sm font-semibold text-navy/70">Success measure</p><p class="text-sm text-navy/50 mt-0.5">Post-session satisfaction score</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none bg-navy text-white p-8 shadow-xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-coral">The Northbridge Method</p>
+          <h3 class="font-display text-xl font-semibold text-white mt-2">Diagnosed, tracked, measured</h3>
+          <ul class="mt-6 space-y-5">
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-coral/20 text-coral text-xs flex items-center justify-center" aria-hidden="true">✓</span>
+              <div><p class="text-sm font-semibold text-white">Content design</p><p class="text-sm text-white/60 mt-0.5">Rebuilt around your diagnostic results</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-coral/20 text-coral text-xs flex items-center justify-center" aria-hidden="true">✓</span>
+              <div><p class="text-sm font-semibold text-white">Delivery style</p><p class="text-sm text-white/60 mt-0.5">40%+ applied practice &amp; simulation</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-coral/20 text-coral text-xs flex items-center justify-center" aria-hidden="true">✓</span>
+              <div><p class="text-sm font-semibold text-white">Progress visibility</p><p class="text-sm text-white/60 mt-0.5">Live HR dashboard with completion %</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-coral/20 text-coral text-xs flex items-center justify-center" aria-hidden="true">✓</span>
+              <div><p class="text-sm font-semibold text-white">Success measure</p><p class="text-sm text-white/60 mt-0.5">90-day business KPI review</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS & SYSTEMS -->
+  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">How it's run</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Tools and systems behind the Method</h2>
+        <p class="mt-4 text-navy/70">The framework isn't just a philosophy — it's backed by the same systems on every engagement.</p>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-gradient bg-cream rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up">
+          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-navy">Diagnostic surveys</h3>
+          <p class="text-sm text-navy/60 mt-2">Structured skills-gap questionnaires sent to participants and their managers before design begins.</p>
+        </div>
+        <div class="card-gradient bg-cream rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="80">
+          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9zM14 20h6v-9h-6v9zM14 4v4h6V4h-6zM4 20h6v-4H4v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-navy">HR Portal dashboard</h3>
+          <p class="text-sm text-navy/60 mt-2">The same live system HR uses to enrol employees and track attendance in real time.</p>
+        </div>
+        <div class="card-gradient bg-cream rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="160">
+          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM17 11l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-navy">Simulation exercises</h3>
+          <p class="text-sm text-navy/60 mt-2">Role-play scenarios built around your industry, scored against a shared rubric.</p>
+        </div>
+        <div class="card-gradient bg-cream rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="240">
+          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-navy">Coaching rubrics</h3>
+          <p class="text-sm text-navy/60 mt-2">Standardised scorecards so feedback is consistent across facilitators and cohorts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO LEADS YOUR PROGRAM -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+      <div data-aos="fade-up">
+        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1100&q=80" alt="Senior facilitator reviewing session notes with a colleague" />
+      </div>
+      <div data-aos="fade-up" data-aos-delay="100">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Quality standards</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Who leads your program</h2>
+        <p class="mt-4 text-navy/70">Every Northbridge facilitator has led teams in the discipline they teach — not just studied it. Before they run a cohort, they clear the same bar.</p>
+        <ul class="mt-6 space-y-4">
+          <li class="flex items-start gap-3"><span class="text-coral mt-0.5">✓</span><span class="text-sm text-navy/80">Minimum 8 years of operating experience in-discipline</span></li>
+          <li class="flex items-start gap-3"><span class="text-coral mt-0.5">✓</span><span class="text-sm text-navy/80">Certified against the Northbridge facilitation rubric</span></li>
+          <li class="flex items-start gap-3"><span class="text-coral mt-0.5">✓</span><span class="text-sm text-navy/80">Shadowed on two live cohorts before leading one solo</span></li>
+          <li class="flex items-start gap-3"><span class="text-coral mt-0.5">✓</span><span class="text-sm text-navy/80">Re-certified annually against updated case material</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-24 bg-white border-t border-navy/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy">See the Method applied to your team</h2>
+      <p class="mt-4 text-navy/70">Talk to our L&amp;D consultants about which programs fit your diagnostic needs.</p>
+      <a href="contact.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-7 py-4 rounded-full transition-colors">Talk to Our Team</a>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-navy text-white/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12">
+    <div class="sm:col-span-2 lg:col-span-4">
+      <a href="index.html" class="inline-block logo-card-fixed rounded-xl px-3 py-2">
+        <img src="assets/images/logo-full.png" alt="Northbridge Training Group" class="h-9 w-auto" />
+      </a>
+      <p class="text-sm mt-4 max-w-xs text-white/60">Corporate training and skill development for teams that need capability, not just certificates.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="Northbridge on LinkedIn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-coral flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.07-1.88-3.07-1.88 0-2.17 1.47-2.17 2.97V21H9z"/></svg></a>
+        <a href="#" aria-label="Northbridge on Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-coral flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 00-7 3.7A11.7 11.7 0 013 4.9a4.1 4.1 0 001.3 5.5c-.6 0-1.3-.2-1.8-.5v.1c0 2 1.4 3.6 3.3 4a4.2 4.2 0 01-1.9.1 4.1 4.1 0 003.8 2.9A8.3 8.3 0 012 18.6a11.6 11.6 0 006.3 1.9c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+        <a href="#" aria-label="Northbridge on Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-coral flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Northbridge on Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-coral flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5h2V5.5h-2c-2.1 0-3.5 1.3-3.5 3.6V11H8.5v3H10.5v7.5h3V14h2.3l.4-3H13.5V9.3c0-.6.3-.8.8-.8z"/></svg></a>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 max-w-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-white/50">Stay updated</p>
+        <p class="text-sm mt-2 text-white/60">Cohort openings and L&amp;D insights, monthly.</p>
+        <form data-validate novalidate class="mt-3 flex flex-col gap-2">
+          <label for="footer-newsletter-email" class="sr-only">Email address</label>
+          <div class="flex gap-2">
+            <input id="footer-newsletter-email" name="email" type="email" required placeholder="you@company.com" class="min-w-0 flex-1 rounded-full bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:bg-white/20" />
+            <button type="submit" class="shrink-0 bg-coral hover:bg-coral-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">Join</button>
+          </div>
+          <p id="footer-newsletter-email-error" class="hidden text-xs text-red-300" role="alert">Enter a valid email address.</p>
+          <p data-form-success class="hidden text-xs text-emerald-300" tabindex="-1">Thanks — you're subscribed!</p>
+          <p data-form-error class="hidden text-xs text-red-300" role="alert">Please fix the highlighted field.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="lg:col-span-2">
+      <p class="font-semibold text-white mb-4">Company</p>
+      <ul class="space-y-3 text-sm">
+        <li><a href="methodology.html" class="hover:text-white">Methodology</a></li>
+        <li><a href="clients.html" class="hover:text-white">Clients</a></li>
+        <li><a href="customized-training.html" class="hover:text-white">Customized Training</a></li>
+        <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        <li><a href="dashboard.html" class="hover:text-white">HR Dashboard</a></li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-2">
+      <p class="font-semibold text-white mb-4">Programs</p>
+      <ul class="space-y-3 text-sm">
+        <li><a href="programs.html#communication" class="hover:text-white">Communication Skills</a></li>
+        <li><a href="programs.html#leadership" class="hover:text-white">Leadership Development</a></li>
+        <li><a href="programs.html#sales" class="hover:text-white">Sales Training</a></li>
+        <li><a href="programs.html#technical" class="hover:text-white">Technical Upskilling</a></li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-4">
+      <p class="font-semibold text-white mb-4">Get in Touch</p>
+      <ul class="space-y-4 text-sm">
+        <li>
+          <a href="tel:+912233445566" class="flex items-start gap-3 hover:text-white">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5 text-coral" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>+91 22 3344 5566</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@northbridgetraining.com" class="flex items-start gap-3 hover:text-white">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5 text-coral" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>hello&#64;northbridgetraining.com</span>
+          </a>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5 text-coral" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>14th Floor, Prism Business Tower, BKC, Mumbai 400051</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5 text-coral" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Mon&ndash;Sat, 9:00 AM&ndash;7:00 PM IST</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+      <p>&copy; <span data-year></span> Northbridge Training Group. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-navy text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-opacity">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
