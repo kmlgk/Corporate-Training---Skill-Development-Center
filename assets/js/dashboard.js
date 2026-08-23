@@ -445,20 +445,63 @@
   renderCertificates();
 
   var welcomeName = document.getElementById("dash-welcome-name");
-  if (welcomeName) {
-    try {
-      var stored = JSON.parse(sessionStorage.getItem("northbridge_hr_user") || "null");
-      if (stored && stored.name) welcomeName.textContent = stored.name;
-    } catch (e) {
-      /* ignore */
-    }
+  var storedUser = null;
+  try {
+    storedUser = JSON.parse(sessionStorage.getItem("northbridge_hr_user") || "null");
+  } catch (e) {
+    /* ignore */
   }
+  if (welcomeName && storedUser && storedUser.name) welcomeName.textContent = storedUser.name;
 
   var logoutBtn = document.getElementById("dash-logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", function () {
-      sessionStorage.removeItem("northbridge_hr_user");
-      window.location.href = "login.html";
+  function signOut() {
+    sessionStorage.removeItem("northbridge_hr_user");
+    window.location.href = "login.html";
+  }
+  if (logoutBtn) logoutBtn.addEventListener("click", signOut);
+
+  /* ---------------- Profile menu (mobile top bar + desktop header each have their own copy) ---------------- */
+  var displayName = (storedUser && storedUser.name) || "HR Manager";
+  var allProfileDropdowns = document.querySelectorAll("[data-profile-dropdown]");
+  var allProfileBtns = document.querySelectorAll("[data-profile-btn]");
+
+  function closeAllProfileMenus() {
+    allProfileDropdowns.forEach(function (d) {
+      d.classList.add("hidden");
+    });
+    allProfileBtns.forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
     });
   }
+
+  document.querySelectorAll("[data-profile-menu]").forEach(function (wrapper) {
+    var profileBtn = wrapper.querySelector("[data-profile-btn]");
+    var profileDropdown = wrapper.querySelector("[data-profile-dropdown]");
+    var profileInitial = wrapper.querySelector("[data-profile-initial]");
+    var profileName = wrapper.querySelector("[data-profile-name]");
+    var profileEmail = wrapper.querySelector("[data-profile-email]");
+    var profileLogoutBtn = wrapper.querySelector("[data-profile-logout-btn]");
+
+    if (profileInitial) profileInitial.textContent = displayName.trim().charAt(0).toUpperCase() || "H";
+    if (profileName) profileName.textContent = displayName;
+    if (profileEmail) profileEmail.textContent = (storedUser && storedUser.email) || "";
+
+    if (profileBtn && profileDropdown) {
+      profileBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = !profileDropdown.classList.contains("hidden");
+        closeAllProfileMenus();
+        profileDropdown.classList.toggle("hidden", isOpen);
+        profileBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      });
+    }
+    if (profileLogoutBtn) profileLogoutBtn.addEventListener("click", signOut);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-profile-menu]")) closeAllProfileMenus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllProfileMenus();
+  });
 })();

@@ -46,6 +46,8 @@
   function syncDirButtons(dir) {
     dirToggleBtns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(dir === "rtl"));
+      var label = btn.querySelector("[data-dir-label]");
+      if (label) label.textContent = dir === "rtl" ? "RTL" : "LTR";
     });
   }
 
@@ -79,21 +81,42 @@
     });
   });
 
-  /* ---------- Sticky header: shadow + utility bar collapse ---------- */
+  /* ---------- Sticky header + scroll progress (single rAF-throttled scroll handler) ----------
+     Two separate un-throttled "scroll" listeners here previously each forced a style
+     read/write on every raw scroll event (which can fire far more often than the screen
+     repaints), causing visible jank on longer pages. Coalescing them into one listener
+     that batches its DOM writes inside requestAnimationFrame caps the work to once per frame. */
   var header = document.getElementById("site-header");
   var utilityBar = document.getElementById("utility-bar");
-  var lastScroll = 0;
+  var scrollProgress = document.getElementById("scroll-progress");
+  var backToTop = document.getElementById("back-to-top");
 
-  function onScroll() {
+  function updateOnScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle("header-scrolled", y > 8);
     if (utilityBar) utilityBar.classList.toggle("utility-collapsed", y > 80);
-    lastScroll = y;
+    if (scrollProgress) {
+      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var pct = docHeight > 0 ? (y / docHeight) * 100 : 0;
+      scrollProgress.style.width = pct + "%";
+    }
+    if (backToTop) {
+      backToTop.classList.toggle("opacity-0", y < 500);
+      backToTop.classList.toggle("pointer-events-none", y < 500);
+    }
   }
-  if (header) {
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  var scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      updateOnScroll();
+      scrollTicking = false;
+    });
   }
+  updateOnScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateOnScroll);
 
   /* ---------- Mobile / tablet nav drawer ---------- */
   var menuBtn = document.getElementById("mobile-menu-btn");
@@ -145,26 +168,13 @@
     });
   }
 
-  /* ---------- Scroll progress bar ---------- */
-  var scrollProgress = document.getElementById("scroll-progress");
-  if (scrollProgress) {
-    var updateScrollProgress = function () {
-      var scrollTop = window.scrollY || document.documentElement.scrollTop;
-      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      scrollProgress.style.width = pct + "%";
-    };
-    updateScrollProgress();
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
-  }
-
   /* ---------- Active nav link ---------- */
   var currentPage = (window.location.pathname.split("/").pop() || "index.html");
   document.querySelectorAll("[data-nav-link]").forEach(function (link) {
     var href = link.getAttribute("href");
     if (href === currentPage || (currentPage === "" && href === "index.html")) {
       link.setAttribute("aria-current", "page");
+      link.classList.remove("text-navy");
       link.classList.add("text-coral");
     }
   });
@@ -178,10 +188,10 @@
   /* ---------- Scroll reveal (AOS) ---------- */
   if (window.AOS) {
     window.AOS.init({
-      duration: 600,
+      duration: 400,
       easing: "ease-out-cubic",
       once: true,
-      offset: 60,
+      offset: 40,
       disable: prefersReducedMotion,
     });
   }
@@ -597,10 +607,13 @@
     });
   });
 
-  /* ---------- Tabs (e.g. "Find Your Path" role selector) ---------- */
+  /* ---------- Tabs (e.g. "Find Your Path" role selector, Programs discipline explorer) ---------- */
   document.querySelectorAll("[data-tabs]").forEach(function (tabGroup) {
+    // Panels usually live in a sibling container next to the button row rather than
+    // inside it, so look them up from the shared parent, not from tabGroup itself.
+    var scope = tabGroup.parentElement || tabGroup;
     var buttons = tabGroup.querySelectorAll("[data-tab-btn]");
-    var panels = tabGroup.querySelectorAll("[data-tab-panel]");
+    var panels = scope.querySelectorAll("[data-tab-panel]");
     function activate(key) {
       buttons.forEach(function (b) {
         var active = b.getAttribute("data-tab-btn") === key;
@@ -625,19 +638,79 @@
         if (e.key === "ArrowLeft") list[(idx - 1 + list.length) % list.length].focus();
       });
     });
+    // Deep-linking: a tab button whose id matches location.hash (e.g. programs.html#leadership,
+    // or a same-page click on an <a href="#leadership">) activates that tab instead of leaving
+    // its panel hidden after the native anchor jump.
+    function activateFromHash() {
+      var hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      var match = tabGroup.querySelector('[data-tab-btn="' + hash + '"]');
+      if (match) activate(hash);
+    }
+    activateFromHash();
+    window.addEventListener("hashchange", activateFromHash);
+  });
+
+  /* ---------- Filmstrip (horizontal snap-scroll row with prev/next controls) ---------- */
+  document.querySelectorAll("[data-filmstrip]").forEach(function (filmstrip) {
+    // Prev/next buttons usually sit in a header row next to (not inside) the
+    // scrolling track, so look them up from the shared parent as well.
+    var scope = filmstrip.parentElement || filmstrip;
+    var track = filmstrip.querySelector("[data-filmstrip-track]");
+    var prevBtn = scope.querySelector("[data-filmstrip-prev]");
+    var nextBtn = scope.querySelector("[data-filmstrip-next]");
+    if (!track) return;
+    function step() {
+      var card = track.querySelector(":scope > *");
+      return card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+    }
+    function updateNavState() {
+      var maxScroll = track.scrollWidth - track.clientWidth - 2;
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll;
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        track.scrollBy({ left: -step(), behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        track.scrollBy({ left: step(), behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
+    track.addEventListener("scroll", updateNavState, { passive: true });
+    updateNavState();
+  });
+
+  /* ---------- Testimonial spotlight rotator ---------- */
+  document.querySelectorAll("[data-testimonial-rotator]").forEach(function (rotator) {
+    var slides = Array.prototype.slice.call(rotator.querySelectorAll("[data-testimonial-slide]"));
+    var dots = Array.prototype.slice.call(rotator.querySelectorAll("[data-testimonial-dot]"));
+    var prevBtn = rotator.querySelector("[data-testimonial-prev]");
+    var nextBtn = rotator.querySelector("[data-testimonial-next]");
+    if (!slides.length) return;
+    var current = 0;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("slide-active", i === current);
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("dot-active", i === current);
+        dot.setAttribute("aria-current", i === current ? "true" : "false");
+      });
+    }
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { show(i); });
+    });
+    show(0);
   });
 
   /* ---------- Back to top ---------- */
-  var backToTop = document.getElementById("back-to-top");
   if (backToTop) {
-    window.addEventListener(
-      "scroll",
-      function () {
-        backToTop.classList.toggle("opacity-0", window.scrollY < 500);
-        backToTop.classList.toggle("pointer-events-none", window.scrollY < 500);
-      },
-      { passive: true }
-    );
     backToTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });

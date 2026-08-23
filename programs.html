@@ -59,7 +59,7 @@
     </div>
     <div class="flex items-center gap-4">
       <span class="hidden md:inline">Mon–Sat, 9:00 AM–7:00 PM IST</span>
-      <a href="dashboard.html" class="inline-flex items-center gap-1.5 font-semibold text-coral hover:text-white transition-colors">Dashboard</a>
+      <a href="dashboard.html" class="hidden xl:inline-flex items-center gap-1.5 font-semibold text-coral hover:text-white transition-colors">Dashboard</a>
     </div>
   </div>
 </div>
@@ -99,7 +99,7 @@
           <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 16l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
         <a href="dashboard.html" class="text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-4 py-2.5 rounded-full transition-colors">Dashboard</a>
       </div>
@@ -145,7 +145,7 @@
           <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 16l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
       </div>
       <div class="mt-3">
@@ -181,132 +181,148 @@
     </div>
   </section>
 
-  <!-- COMMUNICATION -->
-  <section id="communication" class="py-20 lg:py-24 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 01</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Communication Skills Mastery</h2>
-        <p class="mt-4 text-navy/70">Clear, confident communication across writing, presentations and difficult conversations — for individual contributors through to client-facing teams.</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">6 modules</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">3 weeks</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">All levels</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Virtual</span>
-        </div>
-        <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
-        <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Business writing &amp; email etiquette</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Executive presence</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Presentation &amp; storytelling</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Difficult conversations</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Cross-cultural communication</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Active listening &amp; feedback</li>
-        </ul>
-        <div class="flex flex-wrap gap-4 mt-8">
-          <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
-          <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
-        </div>
+  <!-- DISCIPLINE EXPLORER (tabbed — replaces 4 stacked split sections) -->
+  <section class="py-20 lg:py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Explore a discipline</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Four disciplines, one consistent build</h2>
+        <p class="mt-4 text-navy/70">Pick a discipline to see its module count, format and full curriculum.</p>
       </div>
-      <div data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1100&q=80" alt="Employee confidently presenting to colleagues in a meeting room" />
-      </div>
-    </div>
-  </section>
 
-  <!-- LEADERSHIP -->
-  <section id="leadership" class="py-20 lg:py-24 bg-white border-y border-navy/10 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div class="order-2 lg:order-1" data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1100&q=80" alt="Manager coaching a team member during a leadership workshop" />
+      <div class="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3" data-tabs role="tablist" aria-label="Select a training discipline" data-aos="fade-up">
+        <button type="button" id="communication" data-tab-btn="communication" role="tab" aria-selected="true" class="scroll-mt-28 text-sm font-semibold px-5 py-2.5 rounded-full bg-navy text-white transition-colors">01 · Communication</button>
+        <button type="button" id="leadership" data-tab-btn="leadership" role="tab" aria-selected="false" class="scroll-mt-28 text-sm font-semibold px-5 py-2.5 rounded-full bg-white text-navy border border-navy/10 transition-colors">02 · Leadership</button>
+        <button type="button" id="sales" data-tab-btn="sales" role="tab" aria-selected="false" class="scroll-mt-28 text-sm font-semibold px-5 py-2.5 rounded-full bg-white text-navy border border-navy/10 transition-colors">03 · Sales</button>
+        <button type="button" id="technical" data-tab-btn="technical" role="tab" aria-selected="false" class="scroll-mt-28 text-sm font-semibold px-5 py-2.5 rounded-full bg-white text-navy border border-navy/10 transition-colors">04 · Technical</button>
       </div>
-      <div class="order-1 lg:order-2" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 02</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Leadership Development</h2>
-        <p class="mt-4 text-navy/70">A leveled pathway from first-time manager to senior leader, built around real decision-making, delegation and change management scenarios.</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">8 modules</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">6 weeks</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Managers+</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Blended</span>
-        </div>
-        <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
-        <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Transitioning to management</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Delegation &amp; accountability</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Coaching &amp; feedback</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Change management</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Strategic decision-making</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Building high-trust teams</li>
-        </ul>
-        <div class="flex flex-wrap gap-4 mt-8">
-          <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
-          <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SALES -->
-  <section id="sales" class="py-20 lg:py-24 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 03</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Strategic Sales Training</h2>
-        <p class="mt-4 text-navy/70">Consultative selling frameworks, negotiation tactics and pipeline discipline that revenue teams actually use after the workshop ends.</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">5 modules</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">2 weeks</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Sales teams</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Virtual</span>
+      <div class="mt-12">
+        <div data-tab-panel="communication">
+          <div class="grid lg:grid-cols-2 gap-14 items-center">
+            <div data-aos="fade-up">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 01</p>
+              <h3 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Communication Skills Mastery</h3>
+              <p class="mt-4 text-navy/70">Clear, confident communication across writing, presentations and difficult conversations — for individual contributors through to client-facing teams.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">6 modules</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">3 weeks</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">All levels</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Virtual</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
+              <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Business writing &amp; email etiquette</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Executive presence</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Presentation &amp; storytelling</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Difficult conversations</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Cross-cultural communication</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Active listening &amp; feedback</li>
+              </ul>
+              <div class="flex flex-wrap gap-4 mt-8">
+                <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
+                <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
+              </div>
+            </div>
+            <div data-aos="fade-up">
+              <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1100&q=80" alt="Employee confidently presenting to colleagues in a meeting room" />
+            </div>
+          </div>
         </div>
-        <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
-        <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Consultative selling frameworks</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Objection handling</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Negotiation tactics</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Pipeline &amp; forecasting discipline</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Key account management</li>
-        </ul>
-        <div class="flex flex-wrap gap-4 mt-8">
-          <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
-          <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
-        </div>
-      </div>
-      <div data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80" alt="Sales team role-playing a client negotiation scenario" />
-      </div>
-    </div>
-  </section>
 
-  <!-- TECHNICAL -->
-  <section id="technical" class="py-20 lg:py-24 bg-white border-y border-navy/10 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div class="order-2 lg:order-1" data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80" alt="Employees working through a technical upskilling exercise on laptops" />
-      </div>
-      <div class="order-1 lg:order-2" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 04</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Technical Upskilling — Data &amp; Cloud</h2>
-        <p class="mt-4 text-navy/70">Practical data literacy, cloud fundamentals and digital tool fluency for non-technical and semi-technical teams working alongside engineering.</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">10 modules</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">8 weeks</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">All levels</span>
-          <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Blended</span>
+        <div data-tab-panel="leadership" class="hidden">
+          <div class="grid lg:grid-cols-2 gap-14 items-center">
+            <div class="order-2 lg:order-1" data-aos="fade-up">
+              <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1100&q=80" alt="Manager coaching a team member during a leadership workshop" />
+            </div>
+            <div class="order-1 lg:order-2" data-aos="fade-up">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 02</p>
+              <h3 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Leadership Development</h3>
+              <p class="mt-4 text-navy/70">A leveled pathway from first-time manager to senior leader, built around real decision-making, delegation and change management scenarios.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">8 modules</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">6 weeks</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Managers+</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Blended</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
+              <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Transitioning to management</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Delegation &amp; accountability</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Coaching &amp; feedback</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Change management</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Strategic decision-making</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Building high-trust teams</li>
+              </ul>
+              <div class="flex flex-wrap gap-4 mt-8">
+                <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
+                <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
-        <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Data literacy &amp; spreadsheets</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Cloud fundamentals</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Dashboards &amp; reporting tools</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Automation basics</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Data security awareness</li>
-          <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> AI tools for daily work</li>
-        </ul>
-        <div class="flex flex-wrap gap-4 mt-8">
-          <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
-          <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
+
+        <div data-tab-panel="sales" class="hidden">
+          <div class="grid lg:grid-cols-2 gap-14 items-center">
+            <div data-aos="fade-up">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 03</p>
+              <h3 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Strategic Sales Training</h3>
+              <p class="mt-4 text-navy/70">Consultative selling frameworks, negotiation tactics and pipeline discipline that revenue teams actually use after the workshop ends.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">5 modules</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">2 weeks</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Sales teams</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">In-person / Virtual</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
+              <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Consultative selling frameworks</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Objection handling</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Negotiation tactics</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Pipeline &amp; forecasting discipline</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Key account management</li>
+              </ul>
+              <div class="flex flex-wrap gap-4 mt-8">
+                <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
+                <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
+              </div>
+            </div>
+            <div data-aos="fade-up">
+              <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80" alt="Sales team role-playing a client negotiation scenario" />
+            </div>
+          </div>
+        </div>
+
+        <div data-tab-panel="technical" class="hidden">
+          <div class="grid lg:grid-cols-2 gap-14 items-center">
+            <div class="order-2 lg:order-1" data-aos="fade-up">
+              <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80" alt="Employees working through a technical upskilling exercise on laptops" />
+            </div>
+            <div class="order-1 lg:order-2" data-aos="fade-up">
+              <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Discipline 04</p>
+              <h3 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Technical Upskilling — Data &amp; Cloud</h3>
+              <p class="mt-4 text-navy/70">Practical data literacy, cloud fundamentals and digital tool fluency for non-technical and semi-technical teams working alongside engineering.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">10 modules</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">8 weeks</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">All levels</span>
+                <span class="text-xs font-semibold text-navy bg-navy/5 border border-navy/10 px-3 py-1.5 rounded-full">Blended</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-navy/40 mt-8">What's covered</p>
+              <ul class="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Data literacy &amp; spreadsheets</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Cloud fundamentals</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Dashboards &amp; reporting tools</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Automation basics</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> Data security awareness</li>
+                <li class="flex items-center gap-2 text-sm text-navy/80"><span class="text-coral">✓</span> AI tools for daily work</li>
+              </ul>
+              <div class="flex flex-wrap gap-4 mt-8">
+                <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">Request this Program</a>
+                <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-6 py-3.5 rounded-full transition-colors">Build a Custom Version</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -364,6 +380,49 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING COHORTS -->
+  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Next available cohorts</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Upcoming batches, by discipline</h2>
+        <p class="mt-4 text-navy/70">Seats are tracked live in the HR Portal — reserve early for the batches filling fastest.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 flex flex-col gap-3" data-aos="fade-up">
+          <p class="text-xs font-semibold uppercase tracking-wide text-coral-dark">Communication</p>
+          <h3 class="font-display text-lg font-semibold text-navy">Batch A</h3>
+          <p class="text-sm text-navy/60">01 – 12 Sep 2026</p>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">7 seats left</span>
+          <a href="contact.html" class="mt-2 text-sm font-semibold text-navy hover:text-coral-dark inline-flex items-center gap-1">Reserve a seat <span class="rtl-flip" aria-hidden="true">→</span></a>
+        </div>
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 flex flex-col gap-3" data-aos="fade-up" data-aos-delay="80">
+          <p class="text-xs font-semibold uppercase tracking-wide text-coral-dark">Leadership</p>
+          <h3 class="font-display text-lg font-semibold text-navy">Batch A</h3>
+          <p class="text-sm text-navy/60">10 Sep – 01 Oct 2026</p>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700">Full</span>
+          <a href="contact.html" class="mt-2 text-sm font-semibold text-navy hover:text-coral-dark inline-flex items-center gap-1">Join the waitlist <span class="rtl-flip" aria-hidden="true">→</span></a>
+        </div>
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 flex flex-col gap-3" data-aos="fade-up" data-aos-delay="160">
+          <p class="text-xs font-semibold uppercase tracking-wide text-coral-dark">Sales</p>
+          <h3 class="font-display text-lg font-semibold text-navy">Batch A</h3>
+          <p class="text-sm text-navy/60">25 Aug – 05 Sep 2026</p>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">3 seats left</span>
+          <a href="contact.html" class="mt-2 text-sm font-semibold text-navy hover:text-coral-dark inline-flex items-center gap-1">Reserve a seat <span class="rtl-flip" aria-hidden="true">→</span></a>
+        </div>
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 flex flex-col gap-3" data-aos="fade-up" data-aos-delay="240">
+          <p class="text-xs font-semibold uppercase tracking-wide text-coral-dark">Technical</p>
+          <h3 class="font-display text-lg font-semibold text-navy">Batch A</h3>
+          <p class="text-sm text-navy/60">18 Sep – 30 Oct 2026</p>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">2 seats left</span>
+          <a href="contact.html" class="mt-2 text-sm font-semibold text-navy hover:text-coral-dark inline-flex items-center gap-1">Reserve a seat <span class="rtl-flip" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="mt-8 text-center text-sm text-navy/50">Already enrolling employees? Track every batch in the <a href="dashboard.html" class="font-semibold text-coral-dark hover:text-coral">HR Dashboard</a>.</p>
     </div>
   </section>
 
@@ -443,6 +502,15 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy">Ready to build your training calendar?</h2>
+      <p class="mt-4 text-navy/70">Tell us which disciplines your team needs and we'll map out a batch schedule that fits.</p>
+      <a href="contact.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-7 py-4 rounded-full transition-colors">Get in Touch</a>
     </div>
   </section>
 </main>
@@ -539,8 +607,8 @@
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

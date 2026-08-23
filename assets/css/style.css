@@ -92,11 +92,18 @@ textarea:focus-visible,
   border-radius: 2px;
 }
 
-/* Skip link */
+/* Skip link — hidden via a vertical transform rather than a large negative
+   `left` offset. A -999px horizontal offset extends the page's scrollable
+   overflow box by 999px; combined with `direction: rtl` (which anchors the
+   default, non-scrollable view to the opposite edge under `overflow-x: clip`),
+   that phantom overflow shoved the entire page off-screen. Moving it off the
+   top of the viewport instead sidesteps the whole class of horizontal-overflow
+   bugs, in both LTR and RTL. */
 .skip-link {
   position: absolute;
-  left: -999px;
+  left: 0;
   top: 0;
+  transform: translateY(-100%);
   background: var(--navy);
   color: #fff;
   padding: 0.75rem 1.25rem;
@@ -104,7 +111,7 @@ textarea:focus-visible,
   border-radius: 0 0 0.5rem 0;
 }
 .skip-link:focus {
-  left: 0;
+  transform: translateY(0);
 }
 
 /* Logo mark */
@@ -160,6 +167,13 @@ textarea:focus-visible,
   opacity: 1;
   visibility: visible;
 }
+/* Mobile menu — highlight the current page */
+#mobile-menu a[data-nav-link][aria-current="page"] {
+  background-color: rgba(255, 107, 74, 0.12);
+  color: var(--coral-dark);
+  border-radius: 0.75rem;
+}
+
 /* RTL: drawer opens from the left instead of the right */
 [dir="rtl"] #mobile-menu {
   right: auto;
@@ -344,6 +358,14 @@ button.rounded-full:active {
 }
 [data-theme="dark"] .nav-dropdown {
   background-color: var(--c-surface) !important;
+}
+/* The dropdown links' `hover:bg-cream` is a literal Tailwind utility (not a
+   custom-property color), so the dark-mode remap of `.bg-cream` above never
+   touches it — on hover they kept a hardcoded light cream background while
+   the text correctly went light, making the text unreadable. */
+[data-theme="dark"] .nav-dropdown a:hover {
+  background-color: rgba(237, 240, 246, 0.1) !important;
+  color: var(--c-text) !important;
 }
 [data-theme="dark"] .shadow-xl,
 [data-theme="dark"] .shadow-2xl {
@@ -673,9 +695,99 @@ html[dir="rtl"] {
   border-left-color: var(--coral);
 }
 
+/* Dashboard mobile menu — highlight the active section */
+#dash-mobile-menu button[data-dash-link].active {
+  background-color: rgba(255, 107, 74, 0.18);
+  color: #ffffff;
+}
+
 /* Progress bar */
 .progress-track {
   background: #e7e1d6;
+}
+
+/* ============ FILMSTRIP (horizontal snap-scroll row, used instead of a repeated card grid) ============ */
+.filmstrip-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  padding-bottom: 0.5rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.filmstrip-track::-webkit-scrollbar {
+  display: none;
+}
+.filmstrip-track > * {
+  scroll-snap-align: start;
+}
+.filmstrip-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-border-20);
+  background: var(--c-surface);
+  color: var(--c-text);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.filmstrip-nav:hover {
+  background-color: rgba(255, 107, 74, 0.12);
+  border-color: var(--coral);
+  color: var(--coral-dark);
+}
+.filmstrip-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ============ STAT RAIL (connected number-strip, e.g. methodology stats) ============ */
+.stat-rail {
+  position: relative;
+}
+.stat-rail::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.stat-rail-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: var(--coral);
+  margin: 0 auto 1.25rem;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 5px rgba(15, 61, 46, 1), 0 0 0 8px rgba(242, 169, 59, 0.3);
+}
+
+/* ============ TESTIMONIAL SPOTLIGHT ROTATOR ============ */
+[data-testimonial-slide] {
+  display: none;
+}
+[data-testimonial-slide].slide-active {
+  display: block;
+}
+.testimonial-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--c-border-30);
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+.testimonial-dot.dot-active {
+  background: var(--coral);
+  width: 1.5rem;
 }
 
 /* Print styles for certificates */
