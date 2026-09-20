@@ -62,14 +62,13 @@
     </div>
     <div class="flex items-center gap-4">
       <span class="hidden md:inline">Mon–Sat, 9:00 AM–7:00 PM IST</span>
-      <a href="dashboard.html" class="hidden xl:inline-flex items-center gap-1.5 font-semibold text-coral hover:text-white transition-colors">Dashboard</a>
     </div>
   </div>
 </div>
 
 <header id="site-header" class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-navy/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-20 flex items-center justify-between gap-4">
+    <div class="h-20 flex items-center justify-between gap-4 xl:gap-8">
       <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Northbridge Training Group — home">
         <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-11 h-11 rounded-xl object-contain" />
         <span class="flex flex-col leading-tight">
@@ -78,7 +77,7 @@
         </span>
       </a>
 
-      <nav aria-label="Primary" class="hidden xl:flex items-center gap-6">
+      <nav aria-label="Primary" class="site-nav hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
         <div class="relative nav-item">
           <button class="flex items-center gap-1 text-sm font-semibold text-navy hover:text-coral transition-colors" data-nav-home-trigger aria-haspopup="true">
             Home
@@ -89,14 +88,17 @@
             <a data-nav-link href="home-2.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream transition-colors">Home 2</a>
           </div>
         </div>
+        <a data-nav-link href="about.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">About</a>
         <a data-nav-link href="programs.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Programs</a>
         <a data-nav-link href="methodology.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Methodology</a>
         <a data-nav-link href="clients.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Clients</a>
-        <a data-nav-link href="customized-training.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Customized Training</a>
+        <a data-nav-link href="customized-training.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Trainings</a>
         <a data-nav-link href="contact.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Contact</a>
+        <a data-nav-link href="dashboard.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Dashboard</a>
       </nav>
 
-      <div class="hidden xl:flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
         <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -104,13 +106,16 @@
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
           <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
-        <a href="dashboard.html" class="text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-4 py-2.5 rounded-full transition-colors">Dashboard</a>
+        <a href="login.html" class="icon-btn" aria-label="Log in" title="Log in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <a href="contact.html#proposal" class="inline-flex items-center whitespace-nowrap text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-4 2xl:px-5 py-2.5 rounded-full transition-colors">Request a Proposal</a>
       </div>
-
       <button id="mobile-menu-btn" class="xl:hidden p-2 text-navy" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
         <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-close hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
+      </div>
     </div>
   </div>
 </header>
@@ -127,6 +132,7 @@
       </button>
     </div>
     <div class="px-4 py-4 flex flex-col gap-1">
+      <a href="contact.html#proposal" class="mb-2 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-4 py-3 rounded-full transition-colors">Request a Proposal</a>
       <div>
         <button class="w-full flex items-center justify-between px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white" data-mobile-submenu-btn aria-expanded="false" aria-controls="mobile-home-panel">
           Home
@@ -137,11 +143,13 @@
           <a data-nav-link href="home-2.html" class="px-3 py-2 text-sm text-navy/80 hover:text-coral">Home 2</a>
         </div>
       </div>
+      <a data-nav-link href="about.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">About</a>
       <a data-nav-link href="programs.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Programs</a>
       <a data-nav-link href="methodology.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Methodology</a>
       <a data-nav-link href="clients.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Clients</a>
-      <a data-nav-link href="customized-training.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Customized Training</a>
+      <a data-nav-link href="customized-training.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Trainings</a>
       <a data-nav-link href="contact.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Contact</a>
+      <a data-nav-link href="dashboard.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Dashboard</a>
       <div class="flex items-center justify-center gap-3 mt-4">
         <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -150,453 +158,310 @@
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
           <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
-      </div>
-      <div class="mt-3">
-        <a href="dashboard.html" class="block text-center text-sm font-semibold text-navy border border-navy/20 px-4 py-3 rounded-full">Dashboard</a>
+        <a href="login.html" class="icon-btn" aria-label="Log in" title="Log in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
       </div>
     </div>
   </div>
 
 
 <main id="main-content">
-  <!-- HERO: true full-width background image (edge-to-edge), text overlaid in the standard container -->
-  <section class="relative" data-hero-animate data-parallax-field>
-    <div class="relative h-[34rem] sm:h-[38rem] lg:h-[46rem] overflow-hidden">
-      <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80" alt="Manager coaching a team member during a leadership workshop" />
-      <div class="absolute inset-0 bg-navy/75"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/40"></div>
-      <div class="hero-blob w-[28rem] h-[28rem] -bottom-32 -right-20 bg-coral/25" data-parallax="16" aria-hidden="true"></div>
-
-      <!-- rotating trust-ring badge -->
-      <div id="heroTrustBadge" class="hidden lg:flex absolute top-10 right-0 w-24 h-24 items-center justify-center" style="right: max(1rem, calc((100vw - 80rem) / 2 + 2rem));" aria-hidden="true">
-        <div class="absolute inset-0 rounded-full bg-navy/30 backdrop-blur-[3px]"></div>
-        <svg class="absolute inset-0 w-full h-full animate-spin-slow" viewBox="0 0 100 100">
-          <path id="heroBadgePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none" />
-          <text font-size="8.4" font-weight="700" letter-spacing="2" fill="#fff">
-            <textPath href="#heroBadgePath" startOffset="0%">TRUSTED BY 120+ HR TEAMS &#8226; TRUSTED BY 120+ HR TEAMS &#8226; </textPath>
-          </text>
-        </svg>
-        <span class="relative w-10 h-10 rounded-full bg-coral text-white flex items-center justify-center shadow-lg">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </div>
-
-      <!-- text overlay — centered, sits in the SAME container class as every other section -->
-      <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+  <!-- HERO: full-bleed workshop photo, short headline, static stats -->
+  <section class="relative">
+    <div class="relative min-h-[34rem] sm:min-h-[38rem] lg:min-h-[44rem] flex items-center overflow-hidden">
+      <img data-fallback class="hero-img absolute inset-0 w-full h-full object-cover" fetchpriority="high" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=2400&q=85" alt="A facilitator teaching a corporate training class in a seminar room" />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/55 to-navy/20" aria-hidden="true"></div>
+      <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div class="max-w-2xl">
-          <p data-hero-item class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white bg-white/10 border border-white/20 backdrop-blur-sm px-4 py-2 rounded-full w-fit mx-auto">
-            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-coral"></span></span>
-            Corporate Learning &amp; Development
-          </p>
-          <h1 data-hero-item class="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-white mt-6 drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)]">
-            Corporate training that actually <span class="word-cycle text-coral" data-word-cycle="sticks|scales|works|pays off">sticks</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral">Corporate Training · Mumbai</p>
+          <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-white mt-5 hero-text">
+            Training your teams <span class="text-coral">actually use</span>
           </h1>
-          <p data-hero-item class="mt-5 text-white/90 max-w-lg mx-auto drop-shadow-sm">
-            Communication, leadership, sales and technical programs — measured in behaviour change, not attendance sheets.
-          </p>
-          <div data-hero-item class="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="programs.html" data-magnetic class="inline-flex items-center gap-2 text-sm font-semibold text-navy bg-white hover:bg-cream px-6 py-3.5 rounded-full transition-colors">
-              Explore Programs
+          <p class="mt-5 hero-text text-lg text-white/95 max-w-lg">Hands-on courses in speaking, leading, selling and tech skills.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="programs.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-6 py-3.5 rounded-full transition-colors">
+              See Programs
               <svg class="rtl-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white border border-white/40 hover:border-white px-6 py-3.5 rounded-full transition-colors">
-              Build a Custom Program
-            </a>
+            <a href="contact.html#proposal" class="inline-flex items-center gap-2 text-sm font-semibold text-white border border-white/40 hover:border-white px-6 py-3.5 rounded-full transition-colors">Request a Proposal</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- supporting proof strip, below the full-width image, in the standard container -->
+    <div class="bg-white border-b border-navy/10">
+      <dl class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex flex-col-reverse"><dt class="text-xs text-navy/60">Companies trained</dt><dd class="font-display text-2xl font-bold text-navy">120+</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-xs text-navy/60">People trained</dt><dd class="font-display text-2xl font-bold text-navy">4,800+</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-xs text-navy/60">Finish the course</dt><dd class="font-display text-2xl font-bold text-navy">94%</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-xs text-navy/60">Training teams</dt><dd class="font-display text-2xl font-bold text-navy">Since 2011</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CLIENT LOGO WALL (static) -->
+  <section class="py-14 lg:py-16 bg-navy text-white" aria-labelledby="clients-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div data-hero-item class="py-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-        <div class="flex items-center gap-4">
-          <div class="flex -space-x-3">
-            <img data-fallback loading="lazy" class="w-10 h-10 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=100&q=80" alt="Corporate learner headshot" />
-            <img data-fallback loading="lazy" class="w-10 h-10 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Corporate learner headshot" />
-            <img data-fallback loading="lazy" class="w-10 h-10 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="Corporate learner headshot" />
-          </div>
-          <p class="text-sm text-navy/70"><span class="font-bold text-navy">120+ companies</span> trust Northbridge</p>
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral">Trusted by</p>
+          <h2 id="clients-heading" class="font-display font-semibold text-2xl sm:text-3xl mt-2">120+ HR teams train with us</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-x-10 gap-y-3">
-          <div><p class="font-display text-2xl font-bold text-navy"><span data-counter="4800" data-counter-suffix="+">0</span></p><p class="text-xs text-navy/60">Professionals trained</p></div>
-          <div><p class="font-display text-2xl font-bold text-navy"><span data-counter="94" data-counter-suffix="%">0</span></p><p class="text-xs text-navy/60">Completion rate</p></div>
-          <div class="flex items-center gap-1.5">
-            <svg width="16" height="16" viewBox="0 0 24 24" class="fill-coral shrink-0" aria-hidden="true"><path d="M12 2l2.9 6 6.6.8-4.8 4.6 1.2 6.5L12 16.9 6.1 19.9l1.2-6.5L2.5 8.8l6.6-.8z"/></svg>
-            <p class="text-sm text-navy/70"><span class="font-bold text-navy">4.9/5</span> avg. rating</p>
-          </div>
+        <a href="clients.html" class="w-fit inline-flex items-center gap-2 text-sm font-semibold text-white border-b-2 border-coral pb-1 hover:text-coral">See client stories <span class="rtl-flip" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <li class="logo-tile">Verdant Foods</li>
+        <li class="logo-tile">Halcyon Bank</li>
+        <li class="logo-tile">Orbital Systems</li>
+        <li class="logo-tile">Meridian Health</li>
+        <li class="logo-tile">Crestline Retail</li>
+        <li class="logo-tile">Palladium Logistics</li>
+        <li class="logo-tile">Bluepeak Insurance</li>
+        <li class="logo-tile">Ferrovia Rail</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROGRAMS: photo cards with overlay titles -->
+  <section class="py-16 lg:py-24 bg-white border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Programs</p>
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">What we teach</h2>
         </div>
+        <a href="programs.html" class="inline-flex items-center gap-2 text-sm font-semibold text-coral-dark hover:text-coral">All programs <span class="rtl-flip" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="programs.html#communication" class="relative block overflow-hidden rounded-2xl aspect-[3/4]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80" alt="Speaker presenting to a room of colleagues" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+            <h3 class="font-display font-semibold text-xl">Communication Skills</h3>
+            <p class="text-sm text-white/80 mt-1">Speak and write with confidence.</p>
+          </div>
+        </a>
+        <a href="programs.html#leadership" class="relative block overflow-hidden rounded-2xl aspect-[3/4]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=700&q=80" alt="Team meeting around a long boardroom table" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+            <h3 class="font-display font-semibold text-xl">Leadership</h3>
+            <p class="text-sm text-white/80 mt-1">Help new and senior managers lead well.</p>
+          </div>
+        </a>
+        <a href="programs.html#sales" class="relative block overflow-hidden rounded-2xl aspect-[3/4]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=700&q=80" alt="Signing a deal after a sales call" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+            <h3 class="font-display font-semibold text-xl">Sales Training</h3>
+            <p class="text-sm text-white/80 mt-1">Sell, negotiate and close more deals.</p>
+          </div>
+        </a>
+        <a href="programs.html#technical" class="relative block overflow-hidden rounded-2xl aspect-[3/4]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=700&q=80" alt="Professional working on a laptop in a server room" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+            <h3 class="font-display font-semibold text-xl">Tech Skills</h3>
+            <p class="text-sm text-white/80 mt-1">Data, cloud and digital tools, made simple.</p>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- CLIENT MARQUEE -->
-  <section class="border-y border-navy/10 bg-white py-10 overflow-hidden" aria-label="Client companies">
-    <p class="text-center text-xs font-bold uppercase tracking-widest text-navy/50 mb-6">Trusted by learning &amp; HR teams at</p>
-    <div class="marquee-track">
-      <div class="flex items-center gap-16 pr-16">
-        <span class="font-display text-2xl font-semibold text-navy/40">Verdant&nbsp;Foods</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Halcyon&nbsp;Bank</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Orbital&nbsp;Systems</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Meridian&nbsp;Health</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Crestline&nbsp;Retail</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Palladium&nbsp;Logistics</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Bluepeak&nbsp;Insurance</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Ferrovia&nbsp;Rail</span>
+  <!-- HOW WE WORK: photo mosaic + four short steps -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="grid grid-cols-2 gap-4">
+        <img data-fallback loading="lazy" class="col-span-2 w-full aspect-[16/9] object-cover rounded-[2rem]" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=80" alt="Trainer at a whiteboard leading a team workshop" />
+        <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Small group working on an exercise at a shared table" />
+        <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl" src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=600&q=80" alt="Coach pointing at a laptop screen while helping a learner" />
       </div>
-      <div class="flex items-center gap-16 pr-16" aria-hidden="true">
-        <span class="font-display text-2xl font-semibold text-navy/40">Verdant&nbsp;Foods</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Halcyon&nbsp;Bank</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Orbital&nbsp;Systems</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Meridian&nbsp;Health</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Crestline&nbsp;Retail</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Palladium&nbsp;Logistics</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Bluepeak&nbsp;Insurance</span>
-        <span class="font-display text-2xl font-semibold text-navy/40">Ferrovia&nbsp;Rail</span>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">How we work</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Less talk. More practice.</h2>
+        <p class="mt-4 text-navy/70">Over 40% of every session is hands-on.</p>
+        <ol class="mt-8 space-y-4">
+          <li class="flex items-center gap-4"><span class="icon-tile w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-display font-bold">1</span><p class="text-navy"><span class="font-semibold">Assess</span> <span class="text-navy/60">· find the skill gaps</span></p></li>
+          <li class="flex items-center gap-4"><span class="icon-tile w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-display font-bold">2</span><p class="text-navy"><span class="font-semibold">Design</span> <span class="text-navy/60">· use your real work</span></p></li>
+          <li class="flex items-center gap-4"><span class="icon-tile w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-display font-bold">3</span><p class="text-navy"><span class="font-semibold">Train</span> <span class="text-navy/60">· groups of 25 or fewer</span></p></li>
+          <li class="flex items-center gap-4"><span class="icon-tile w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-display font-bold">4</span><p class="text-navy"><span class="font-semibold">Check</span> <span class="text-navy/60">· review results after 90 days</span></p></li>
+        </ol>
+        <a href="methodology.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy border-b-2 border-coral pb-1 hover:text-coral-dark">How we train <span class="rtl-flip" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAM CATEGORIES -->
-  <section class="py-20 lg:py-28">
+  <!-- DELIVERY FORMATS: photo-topped cards -->
+  <section class="py-16 lg:py-24 bg-white border-y border-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">What we deliver</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Programs built around business outcomes</h2>
-        <p class="mt-4 text-navy/70">Four core disciplines, each customised to your industry, seniority mix and delivery timeline.</p>
-      </div>
-
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <article class="card-gradient flex flex-col h-full bg-white rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up">
-          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12h8M8 16h4M6 4h12a2 2 0 012 2v14l-4-3H6a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy text-center">At your office, online or both</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <article class="card-gradient bg-cream rounded-2xl overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1560439513-74b037a25d84?auto=format&fit=crop&w=700&q=80" alt="Trainer speaking to an in-person group" />
+          <div class="p-6">
+            <h3 class="font-display font-semibold text-lg text-navy">In-Person</h3>
+            <p class="text-sm text-navy/60 mt-1">Our trainer comes to your office.</p>
           </div>
-          <h3 class="font-display font-semibold text-lg text-navy">Communication Skills</h3>
-          <p class="text-sm text-navy/60 mt-2 flex-1">Business writing, executive presence and presentation mastery for every level.</p>
-          <p class="text-xs font-semibold text-navy/50 mt-4">6 modules · 3 weeks</p>
-          <a href="programs.html#communication" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-dark hover:text-coral">Learn more <span class="rtl-flip" aria-hidden="true">→</span></a>
         </article>
-
-        <article class="card-gradient flex flex-col h-full bg-white rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="80">
-          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6-5.5-3-5.5 3 1-6L3 8.9 9 8l3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <article class="card-gradient bg-cream rounded-2xl overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=700&q=80" alt="Laptop showing a live online class with many people" />
+          <div class="p-6">
+            <h3 class="font-display font-semibold text-lg text-navy">Live Online</h3>
+            <p class="text-sm text-navy/60 mt-1">Live classes for teams in any city.</p>
           </div>
-          <h3 class="font-display font-semibold text-lg text-navy">Leadership Development</h3>
-          <p class="text-sm text-navy/60 mt-2 flex-1">From first-time managers to senior leaders navigating change and influence.</p>
-          <p class="text-xs font-semibold text-navy/50 mt-4">8 modules · 6 weeks</p>
-          <a href="programs.html#leadership" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-dark hover:text-coral">Learn more <span class="rtl-flip" aria-hidden="true">→</span></a>
         </article>
-
-        <article class="card-gradient flex flex-col h-full bg-white rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="160">
-          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M21 7v6M21 7h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <article class="card-gradient bg-cream rounded-2xl overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Learner working through a lesson on a laptop" />
+          <div class="p-6">
+            <h3 class="font-display font-semibold text-lg text-navy">Blended</h3>
+            <p class="text-sm text-navy/60 mt-1">Learn at your own pace, plus live classes.</p>
           </div>
-          <h3 class="font-display font-semibold text-lg text-navy">Sales Training</h3>
-          <p class="text-sm text-navy/60 mt-2 flex-1">Consultative selling, negotiation and pipeline discipline for revenue teams.</p>
-          <p class="text-xs font-semibold text-navy/50 mt-4">5 modules · 2 weeks</p>
-          <a href="programs.html#sales" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-dark hover:text-coral">Learn more <span class="rtl-flip" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card-gradient flex flex-col h-full bg-white rounded-2xl p-7 hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="240">
-          <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v4M15 3h4a2 2 0 012 2v4M9 21H5a2 2 0 01-2-2v-4M15 21h4a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="font-display font-semibold text-lg text-navy">Technical Upskilling</h3>
-          <p class="text-sm text-navy/60 mt-2 flex-1">Data literacy, cloud fundamentals and digital tools for non-technical teams.</p>
-          <p class="text-xs font-semibold text-navy/50 mt-4">10 modules · 8 weeks</p>
-          <a href="programs.html#technical" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-dark hover:text-coral">Learn more <span class="rtl-flip" aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- INDUSTRIES WE TRAIN (filmstrip — distinct from the card grid above and the marquee below) -->
-  <section class="py-20 lg:py-28 bg-white border-y border-navy/10 overflow-hidden">
+  <!-- HR PORTAL: split text + photo -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">HR Portal</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">See every learner in one place</h2>
+        <ul class="mt-6 space-y-3 text-navy/80">
+          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>Add staff to batches</li>
+          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>Check attendance</li>
+          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>Download certificates</li>
+          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>See the class calendar</li>
+        </ul>
+        <a href="dashboard.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">
+          Open the Dashboard
+          <svg class="rtl-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[2rem] shadow-xl" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Training progress dashboard with charts on a screen" />
+    </div>
+  </section>
+
+  <!-- INDUSTRIES WE TRAIN: photo cards with overlay labels -->
+  <section class="py-16 lg:py-24 bg-white border-y border-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-end justify-between gap-6" data-aos="fade-up">
-        <div class="max-w-xl">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
           <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Who we serve</p>
           <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Industries we train</h2>
-          <p class="mt-4 text-navy/70">From regulated banks to fast-moving retail chains, every program is adapted to how your industry actually works.</p>
         </div>
-        <div class="flex items-center gap-3">
-          <a href="clients.html" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-coral-dark hover:text-coral">See all client stories <span class="rtl-flip" aria-hidden="true">→</span></a>
-          <div class="flex gap-2">
-            <button type="button" data-filmstrip-prev class="filmstrip-nav" aria-label="Scroll industries left"><svg class="rtl-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" data-filmstrip-next class="filmstrip-nav" aria-label="Scroll industries right"><svg class="rtl-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
+        <a href="clients.html" class="inline-flex items-center gap-2 text-sm font-semibold text-coral-dark hover:text-coral">See all clients <span class="rtl-flip" aria-hidden="true">→</span></a>
       </div>
 
-      <div class="mt-10 -mx-4 px-4 sm:mx-0 sm:px-0" data-filmstrip data-aos="fade-up">
-        <div class="filmstrip-track" data-filmstrip-track>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Banking &amp; Finance</p>
-          </a>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2l1.5 4h9L18 2M4 8h16l-1.5 12a2 2 0 01-2 1.8H7.5a2 2 0 01-2-1.8L4 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Retail</p>
-          </a>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Technology</p>
-          </a>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="1.6"/><path d="M9 10h6M12 7v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Healthcare</p>
-          </a>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16V7a1 1 0 011-1h9v10M3 16h10M13 10h4l4 4v2M13 16h9M7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Logistics</p>
-          </a>
-          <a href="clients.html" class="card-gradient flex-none w-40 sm:w-48 flex flex-col items-center text-center gap-3 bg-cream rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-            <div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21V10l5 3V9l5 3V6l6 4v11H3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-            <p class="text-sm font-semibold text-navy">Manufacturing</p>
-          </a>
-        </div>
-      </div>
-      <a href="clients.html" class="sm:hidden mt-6 inline-flex items-center gap-2 text-sm font-semibold text-coral-dark hover:text-coral">See all client stories <span class="rtl-flip" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- WHY US / METHODOLOGY TEASER -->
-  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div class="relative order-2 lg:order-1" data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=80" alt="Facilitator guiding a small group discussion during a leadership workshop" />
-      </div>
-      <div class="order-1 lg:order-2">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Why Northbridge</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Learning that survives contact with Monday morning</h2>
-        <p class="mt-4 text-navy/70">We reject one-off workshops with no follow-through. Every engagement is diagnosed, designed and measured against real workplace behaviour.</p>
-        <ul class="mt-8 space-y-5">
-          <li class="flex gap-4">
-            <span class="icon-tile w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-display font-bold">1</span>
-            <div><p class="font-semibold text-navy">Diagnostic-first design</p><p class="text-sm text-navy/60">Skills gaps mapped through surveys and manager interviews before content is built.</p></div>
-          </li>
-          <li class="flex gap-4">
-            <span class="icon-tile w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-display font-bold">2</span>
-            <div><p class="font-semibold text-navy">Practice-heavy delivery</p><p class="text-sm text-navy/60">Role-play, simulations and live coaching — not slide decks read aloud.</p></div>
-          </li>
-          <li class="flex gap-4">
-            <span class="icon-tile w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-display font-bold">3</span>
-            <div><p class="font-semibold text-navy">Measured business impact</p><p class="text-sm text-navy/60">90-day post-program tracking tied to KPIs your leadership already watches.</p></div>
-          </li>
-        </ul>
-        <a href="methodology.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy border-b-2 border-coral pb-1 hover:text-coral-dark">See our full methodology <span class="rtl-flip" aria-hidden="true">→</span></a>
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Finance professional reviewing figures with a calculator" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Banking &amp; Finance</h3>
+        </a>
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Clothing racks inside a retail store" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Retail</h3>
+        </a>
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Laptop showing code on a developer's desk" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Technology</h3>
+        </a>
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="Doctors and nurses working together in a hospital" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Healthcare</h3>
+        </a>
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=700&q=80" alt="Warehouse aisles stacked with boxed goods" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Logistics</h3>
+        </a>
+        <a href="clients.html" class="relative block overflow-hidden rounded-2xl aspect-[4/3]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" alt="Engineer using a tablet on a factory floor" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <h3 class="absolute inset-x-0 bottom-0 p-4 sm:p-5 font-display font-semibold text-base sm:text-lg text-white">Manufacturing</h3>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS TIMELINE -->
-  <section class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">How we work</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Four steps from kickoff to measurable results</h2>
-      </div>
-      <div class="mt-16 grid sm:grid-cols-2 md:grid-cols-4 gap-10 relative">
-        <div class="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-px bg-navy/15" aria-hidden="true"></div>
-        <div class="relative text-center" data-aos="fade-up">
-          <div class="timeline-dot w-12 h-12 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center mx-auto relative z-10">01</div>
-          <h3 class="font-display font-semibold text-navy mt-5">Assess</h3>
-          <p class="text-sm text-navy/60 mt-2">Skills audit, stakeholder interviews and success metrics defined.</p>
-        </div>
-        <div class="relative text-center" data-aos="fade-up" data-aos-delay="80">
-          <div class="timeline-dot w-12 h-12 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center mx-auto relative z-10">02</div>
-          <h3 class="font-display font-semibold text-navy mt-5">Design</h3>
-          <p class="text-sm text-navy/60 mt-2">Curriculum, case studies and simulations tailored to your context.</p>
-        </div>
-        <div class="relative text-center" data-aos="fade-up" data-aos-delay="160">
-          <div class="timeline-dot w-12 h-12 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center mx-auto relative z-10">03</div>
-          <h3 class="font-display font-semibold text-navy mt-5">Deliver</h3>
-          <p class="text-sm text-navy/60 mt-2">In-person, virtual or blended cohorts led by senior facilitators.</p>
-        </div>
-        <div class="relative text-center" data-aos="fade-up" data-aos-delay="240">
-          <div class="timeline-dot w-12 h-12 rounded-full bg-navy text-white font-display font-bold flex items-center justify-center mx-auto relative z-10">04</div>
-          <h3 class="font-display font-semibold text-navy mt-5">Measure</h3>
-          <p class="text-sm text-navy/60 mt-2">Attendance, completion and behaviour-change reporting for HR.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DELIVERY FORMATS -->
-  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Flexible by design</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Choose the format that fits your team</h2>
-        <p class="mt-4 text-navy/70">Every program runs identically well across three delivery modes — switch between them batch to batch.</p>
-      </div>
-      <div class="mt-12 space-y-4">
-        <div class="card-gradient relative bg-cream rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6" data-aos="fade-up">
-          <span class="font-display text-3xl font-bold text-navy/15 sm:w-16 shrink-0" aria-hidden="true">01</span>
-          <div class="icon-tile-navy w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM17 11l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="flex-1">
-            <h3 class="font-display font-semibold text-lg text-navy">In-Person</h3>
-            <p class="text-sm text-navy/60 mt-1">Facilitator on-site at your office, with full hands-on materials and role-play space.</p>
-          </div>
-          <span class="text-xs font-semibold text-coral-dark bg-coral/10 border border-coral/20 px-3 py-1.5 rounded-full whitespace-nowrap sm:ml-auto">Leadership &amp; sales cohorts</span>
-        </div>
-        <div class="card-gradient relative bg-cream rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6" data-aos="fade-up" data-aos-delay="100">
-          <span class="font-display text-3xl font-bold text-navy/15 sm:w-16 shrink-0" aria-hidden="true">02</span>
-          <div class="icon-tile-navy w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 10l5-3v10l-5-3M3 7a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="flex-1">
-            <h3 class="font-display font-semibold text-lg text-navy">Live-Virtual</h3>
-            <p class="text-sm text-navy/60 mt-1">Real-time sessions with breakout rooms, live polling and recorded playback for HR.</p>
-          </div>
-          <span class="text-xs font-semibold text-coral-dark bg-coral/10 border border-coral/20 px-3 py-1.5 rounded-full whitespace-nowrap sm:ml-auto">Distributed teams</span>
-        </div>
-        <div class="card-gradient relative bg-cream rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6" data-aos="fade-up" data-aos-delay="200">
-          <span class="font-display text-3xl font-bold text-navy/15 sm:w-16 shrink-0" aria-hidden="true">03</span>
-          <div class="icon-tile-navy w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="flex-1">
-            <h3 class="font-display font-semibold text-lg text-navy">Blended</h3>
-            <p class="text-sm text-navy/60 mt-1">Self-paced modules plus scheduled live workshops — ideal for longer technical tracks.</p>
-          </div>
-          <span class="text-xs font-semibold text-coral-dark bg-coral/10 border border-coral/20 px-3 py-1.5 rounded-full whitespace-nowrap sm:ml-auto">Technical upskilling</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESULTS BY THE NUMBERS -->
-  <section class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Proof, not promises</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Results our clients can point to</h2>
-        <p class="mt-4 text-navy/70">Pulled directly from post-program reviews with our client HR teams.</p>
-      </div>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="card-gradient bg-white rounded-2xl p-7 text-center hover:-translate-y-1.5 transition-transform" data-aos="fade-up">
-          <p class="font-display text-4xl font-bold text-coral-dark"><span data-counter="31" data-counter-suffix="%">0</span></p>
-          <p class="text-sm text-navy/60 mt-2">Average drop in frontline turnover</p>
-        </div>
-        <div class="card-gradient bg-white rounded-2xl p-7 text-center hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="80">
-          <p class="font-display text-4xl font-bold text-coral-dark"><span data-counter="2" data-counter-decimals="0" data-counter-suffix="x">0</span></p>
-          <p class="text-sm text-navy/60 mt-2">Internal promotion rate after Leadership cohorts</p>
-        </div>
-        <div class="card-gradient bg-white rounded-2xl p-7 text-center hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="160">
-          <p class="font-display text-4xl font-bold text-coral-dark"><span data-counter="18" data-counter-suffix="%">0</span></p>
-          <p class="text-sm text-navy/60 mt-2">Increase in close rates after Sales Training</p>
-        </div>
-        <div class="card-gradient bg-white rounded-2xl p-7 text-center hover:-translate-y-1.5 transition-transform" data-aos="fade-up" data-aos-delay="240">
-          <p class="font-display text-4xl font-bold text-coral-dark"><span data-counter="96" data-counter-suffix="%">0</span></p>
-          <p class="text-sm text-navy/60 mt-2">Average completion rate across all programs</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL SPOTLIGHT -->
-  <section class="angle-both relative overflow-hidden py-28 lg:py-36 bg-navy text-white">
-    <div class="section-blob w-[30rem] h-[30rem] -top-32 -left-32 bg-coral/25" aria-hidden="true"></div>
-    <div class="section-blob w-96 h-96 -bottom-24 -right-24 bg-emerald-400/15" aria-hidden="true"></div>
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <svg class="mx-auto text-coral" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 12c-1.8 0-3.2 1.4-3.2 3.2v.3C4 17.9 5.6 19.5 8.5 19.5v-2.4c-1.1 0-1.7-.6-1.7-1.9 1.7 0 3-1.3 3-3s-1.3-3-2.6-3zm9.3 0c-1.8 0-3.2 1.4-3.2 3.2v.3c0 2.4 1.6 4 4.5 4v-2.4c-1.1 0-1.7-.6-1.7-1.9 1.7 0 3-1.3 3-3s-1.3-3-2.6-3z"/></svg>
-
-      <div data-testimonial>
-        <p class="font-display text-2xl sm:text-3xl leading-snug mt-6">"Northbridge rebuilt our first-line manager program from scratch. Six months later, our internal promotion rate for that cohort doubled — the ROI conversation writes itself."</p>
-        <div class="flex items-center justify-center gap-3 mt-8">
+  <!-- RESULTS BAND: full-bleed photo with static stats and one quote -->
+  <section class="relative overflow-hidden text-white">
+    <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=80" alt="" aria-hidden="true" />
+    <div class="absolute inset-0 bg-navy/85" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-center">Real results</h2>
+      <dl class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col-reverse"><dt class="text-sm text-white/70">Less staff turnover</dt><dd class="font-display text-4xl font-bold text-coral mb-2">31%</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-sm text-white/70">More promotions</dt><dd class="font-display text-4xl font-bold text-coral mb-2">2x</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-sm text-white/70">More deals closed</dt><dd class="font-display text-4xl font-bold text-coral mb-2">18%</dd></div>
+        <div class="flex flex-col-reverse"><dt class="text-sm text-white/70">Finish the course</dt><dd class="font-display text-4xl font-bold text-coral mb-2">94%</dd></div>
+      </dl>
+      <figure class="mt-14 max-w-3xl mx-auto text-center">
+        <blockquote class="font-display text-2xl sm:text-3xl leading-snug">"Twice as many of our new managers got promoted."</blockquote>
+        <figcaption class="mt-6 flex items-center justify-center gap-3">
           <img data-fallback loading="lazy" class="w-12 h-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Portrait of Meera Kulkarni" />
-          <div class="text-left"><p class="font-semibold">Meera Kulkarni</p><p class="text-sm text-white/60">Head of L&amp;D, Halcyon Bank</p></div>
-        </div>
-      </div>
-      <div data-testimonial class="hidden">
-        <p class="font-display text-2xl sm:text-3xl leading-snug mt-6">"The sales training gave our reps a repeatable framework, not just motivation. Quarter-on-quarter close rates are up 18% since rollout."</p>
-        <div class="flex items-center justify-center gap-3 mt-8">
-          <img data-fallback loading="lazy" class="w-12 h-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=100&q=80" alt="Portrait of Arvind Nambiar" />
-          <div class="text-left"><p class="font-semibold">Arvind Nambiar</p><p class="text-sm text-white/60">VP Sales, Crestline Retail</p></div>
-        </div>
-      </div>
-      <div data-testimonial class="hidden">
-        <p class="font-display text-2xl sm:text-3xl leading-snug mt-6">"Technical upskilling for our ops team used to feel impossible to schedule. The cohort calendar and progress dashboard made it painless for HR to manage."</p>
-        <div class="flex items-center justify-center gap-3 mt-8">
-          <img data-fallback loading="lazy" class="w-12 h-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&w=100&q=80" alt="Portrait of Fatima Sheikh" />
-          <div class="text-left"><p class="font-semibold">Fatima Sheikh</p><p class="text-sm text-white/60">HR Director, Palladium Logistics</p></div>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-center gap-2 mt-8">
-        <button type="button" data-testimonial-dot class="w-2.5 h-2.5 rounded-full bg-coral" aria-label="Show testimonial 1"></button>
-        <button type="button" data-testimonial-dot class="w-2.5 h-2.5 rounded-full bg-white/20" aria-label="Show testimonial 2"></button>
-        <button type="button" data-testimonial-dot class="w-2.5 h-2.5 rounded-full bg-white/20" aria-label="Show testimonial 3"></button>
-      </div>
+          <span class="text-start"><span class="block font-semibold">Meera Kulkarni</span><span class="block text-sm text-white/60">Head of L&amp;D, Halcyon Bank</span></span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- QUICK FAQ -->
-  <section class="py-20 lg:py-28">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Getting started</p>
-        <h2 class="font-display font-semibold text-3xl text-navy mt-3">Quick questions before you reach out</h2>
-      </div>
-      <div class="mt-10 space-y-4" data-accordion>
-        <div class="card-gradient bg-white rounded-2xl" data-accordion-item data-aos="fade-up">
-          <button type="button" id="faq1-trigger" class="w-full flex items-center justify-between gap-4 text-left p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq1-panel">
-            How fast can we get a cohort started?
-            <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <div id="faq1-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq1-trigger">
-            <p class="text-sm text-navy/70 pb-6 max-w-xl">Ready-made programs can kick off with the next open batch — often within 2–3 weeks. Customized tracks typically take 4–6 weeks to design and schedule.</p>
+  <!-- QUICK FAQ: photo + accordion -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-12 items-start">
+      <img data-fallback loading="lazy" class="lg:col-span-2 w-full aspect-[4/3] lg:aspect-[3/4] object-cover rounded-[2rem]" src="https://images.unsplash.com/photo-1522881193457-37ae97c905bf?auto=format&fit=crop&w=800&q=80" alt="HR manager and trainer planning together at a laptop" />
+      <div class="lg:col-span-3">
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy">Quick answers</h2>
+        <div class="mt-8 space-y-4" data-accordion>
+          <div class="card-gradient bg-white rounded-2xl" data-accordion-item>
+            <button type="button" id="faq1-trigger" class="w-full flex items-center justify-between gap-4 text-start p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq1-panel">
+              How soon can we start?
+              <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="faq1-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq1-trigger">
+              <p class="text-sm text-navy/70 pb-6 max-w-xl">Open batches start in 2–3 weeks. Custom courses take 4–6 weeks.</p>
+            </div>
           </div>
-        </div>
-        <div class="card-gradient bg-white rounded-2xl" data-accordion-item data-aos="fade-up" data-aos-delay="80">
-          <button type="button" id="faq2-trigger" class="w-full flex items-center justify-between gap-4 text-left p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq2-panel">
-            Is there a minimum team size?
-            <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <div id="faq2-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq2-trigger">
-            <p class="text-sm text-navy/70 pb-6 max-w-xl">Open cohorts accept individual enrolments from as few as 1–2 employees per batch. Customized in-house programs typically start at 10+ participants.</p>
+          <div class="card-gradient bg-white rounded-2xl" data-accordion-item>
+            <button type="button" id="faq2-trigger" class="w-full flex items-center justify-between gap-4 text-start p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq2-panel">
+              How many people do we need?
+              <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="faq2-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq2-trigger">
+              <p class="text-sm text-navy/70 pb-6 max-w-xl">You can send just 1–2 people to an open batch. In-house courses start at 10.</p>
+            </div>
           </div>
-        </div>
-        <div class="card-gradient bg-white rounded-2xl" data-accordion-item data-aos="fade-up" data-aos-delay="160">
-          <button type="button" id="faq3-trigger" class="w-full flex items-center justify-between gap-4 text-left p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq3-panel">
-            Can HR see progress without emailing facilitators?
-            <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <div id="faq3-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq3-trigger">
-            <p class="text-sm text-navy/70 pb-6 max-w-xl">Yes — every enrolment, attendance record and completion certificate is visible live in the HR Portal dashboard, no status-check emails required.</p>
+          <div class="card-gradient bg-white rounded-2xl" data-accordion-item>
+            <button type="button" id="faq3-trigger" class="w-full flex items-center justify-between gap-4 text-start p-6 font-semibold text-navy" data-accordion-trigger aria-expanded="false" aria-controls="faq3-panel">
+              Can HR track progress?
+              <svg data-chevron-plus class="shrink-0 text-coral transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="faq3-panel" class="px-6" data-accordion-panel role="region" aria-labelledby="faq3-trigger">
+              <p class="text-sm text-navy/70 pb-6 max-w-xl">Yes. Attendance and certificates show live in the HR Portal.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA BANNER -->
-  <section class="py-20 lg:py-24">
+  <!-- CTA: photo-backed banner -->
+  <section class="pb-16 lg:pb-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-navy via-navy to-navy-dark p-10 sm:p-16 grid lg:grid-cols-3 gap-8 items-center" data-aos="fade-up">
-        <div class="section-blob w-80 h-80 -top-20 -right-10 bg-coral/35" aria-hidden="true"></div>
-        <div class="relative lg:col-span-2">
-          <h2 class="font-display font-semibold text-3xl sm:text-4xl text-white">Need a program built entirely around your team?</h2>
-          <p class="mt-4 text-white/70 max-w-xl">We design in-house corporate sessions from the ground up — your industry scenarios, your competency framework, your calendar.</p>
-        </div>
-        <div class="relative lg:text-right">
-          <a href="customized-training.html" data-magnetic class="inline-flex items-center gap-2 text-sm font-semibold text-navy bg-white hover:bg-cream px-7 py-4 rounded-full transition-colors">
-            Start a Custom Program
+      <div class="relative overflow-hidden rounded-[2.5rem]">
+        <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80" alt="" aria-hidden="true" />
+        <div class="absolute inset-0 bg-navy/85" aria-hidden="true"></div>
+        <div class="relative p-8 sm:p-14 flex flex-wrap items-center justify-between gap-8">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl text-white max-w-xl">Want a course made for your team?</h2>
+          <a href="customized-training.html" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-7 py-4 rounded-full transition-colors">
+            Plan a Custom Course
             <svg class="rtl-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -637,6 +502,7 @@
     <div class="lg:col-span-2">
       <p class="font-semibold text-white mb-4">Company</p>
       <ul class="space-y-3 text-sm">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
         <li><a href="methodology.html" class="hover:text-white">Methodology</a></li>
         <li><a href="clients.html" class="hover:text-white">Clients</a></li>
         <li><a href="customized-training.html" class="hover:text-white">Customized Training</a></li>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("northbridge_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var d = localStorage.getItem("northbridge_dir");
+      if (d) {
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("lang", d === "rtl" ? "ar" : "en");
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Create an HR Portal Account — Northbridge Training Group</title>
+<meta name="description" content="Create a Northbridge HR Portal account to enrol employees in training programs, track attendance and completion, and download certificates." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F2A93B'/%3E%3Ctext x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='Georgia'%3EN%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: "#0F3D2E", dark: "#0A2E22" },
+          coral: { DEFAULT: "#F2A93B", dark: "#D98F1F" },
+          cream: "#FAF7F2",
+        },
+        fontFamily: { display: ["Fraunces", "serif"], sans: ["Inter", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-cream text-navy antialiased">
+<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-coral z-[60]" style="width:0%" aria-hidden="true"></div>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="auth-toolbar fixed top-4 right-4 z-30 flex gap-2">
+  <button type="button" data-theme-toggle class="icon-btn bg-cream/80 backdrop-blur" aria-label="Toggle dark mode" aria-pressed="false">
+    <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" data-dir-toggle class="icon-btn bg-cream/80 backdrop-blur" aria-label="Toggle right-to-left layout" aria-pressed="false">
+    <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
+  </button>
+</div>
+
+<div class="min-h-screen grid lg:grid-cols-2">
+  <!-- LEFT: brand panel -->
+  <div class="relative hidden lg:flex flex-col justify-between bg-navy text-white p-12 overflow-hidden">
+    <img data-fallback fetchpriority="high" class="hero-img absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1600&q=85" alt="" aria-hidden="true" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/40 to-navy/90" aria-hidden="true"></div>
+    <a href="index.html" class="relative z-10 flex items-center gap-3 shrink-0" aria-label="Northbridge Training Group — home">
+      <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-11 h-11 rounded-xl object-contain" />
+      <span class="flex flex-col leading-tight">
+        <span class="font-display font-bold text-lg text-white">Northbridge</span>
+        <span class="text-[10px] tracking-[0.2em] uppercase text-white/60">Training Group</span>
+      </span>
+    </a>
+
+    <div class="relative z-10">
+      <h2 class="font-display text-3xl leading-snug">One portal for every program your team takes.</h2>
+      <ul class="mt-6 flex flex-col gap-3 text-sm text-white/85">
+        <li class="flex items-start gap-3">
+          <svg class="shrink-0 mt-0.5 text-coral" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Enrol employees into any batch in seconds
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="shrink-0 mt-0.5 text-coral" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Track attendance and module completion live
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="shrink-0 mt-0.5 text-coral" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download certificates the day a course ends
+        </li>
+      </ul>
+    </div>
+
+    <div class="relative z-10 grid grid-cols-3 gap-6 pt-8 border-t border-white/15">
+      <div><p class="font-display text-2xl font-bold">120+</p><p class="text-xs text-white/60 mt-1">HR teams onboard</p></div>
+      <div><p class="font-display text-2xl font-bold">4.8k+</p><p class="text-xs text-white/60 mt-1">Learners tracked</p></div>
+      <div><p class="font-display text-2xl font-bold">94%</p><p class="text-xs text-white/60 mt-1">Completion rate</p></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: register form -->
+  <main id="main-content" class="flex items-center justify-center p-6 sm:p-12">
+    <div class="w-full max-w-md">
+      <a href="index.html" class="flex lg:hidden items-center gap-3 mb-10" aria-label="Northbridge Training Group — home">
+        <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-11 h-11 rounded-xl object-contain" />
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-lg text-navy">Northbridge</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-navy/60">Training Group</span>
+        </span>
+      </a>
+
+      <!-- The brand panel with its photo is hidden below lg, so show a training
+           photo here instead — the small screens otherwise get no image at all. -->
+      <img data-fallback loading="lazy" class="lg:hidden w-full aspect-[16/9] rounded-2xl object-cover mb-8" src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&fit=crop&w=900&q=80" alt="Employees taking notes during a corporate training session" />
+
+      <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">HR &amp; Training Manager Portal</p>
+      <h1 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-2">Create your account</h1>
+      <p class="mt-3 text-navy/60 text-sm">For HR and training managers. Takes a minute.</p>
+
+      <form id="register-form" novalidate class="mt-8 flex flex-col gap-5">
+        <div id="register-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-4" role="alert">Please check the fields marked below.</div>
+
+        <div>
+          <label for="register-name" class="block text-sm font-semibold text-navy mb-1.5">Full name</label>
+          <input id="register-name" name="name" type="text" required autocomplete="name" placeholder="Priya Nair" class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <p id="register-name-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please enter your name.</p>
+        </div>
+
+        <div>
+          <label for="register-email" class="block text-sm font-semibold text-navy mb-1.5">Work email</label>
+          <input id="register-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <p id="register-email-error" class="hidden text-xs text-red-600 mt-1" role="alert">Enter a valid email address.</p>
+        </div>
+
+        <div>
+          <label for="register-company" class="block text-sm font-semibold text-navy mb-1.5">Company</label>
+          <input id="register-company" name="company" type="text" required autocomplete="organization" placeholder="Palladium Logistics" class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <p id="register-company-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please enter your company name.</p>
+        </div>
+
+        <div>
+          <label for="register-team-size" class="block text-sm font-semibold text-navy mb-1.5">Team size</label>
+          <select id="register-team-size" name="teamSize" required class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none bg-white">
+            <option value="">Select team size</option>
+            <option>1–25 people</option>
+            <option>26–100 people</option>
+            <option>101–500 people</option>
+            <option>500+ people</option>
+          </select>
+          <p id="register-team-size-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please select your team size.</p>
+        </div>
+
+        <div>
+          <label for="register-password" class="block text-sm font-semibold text-navy mb-1.5">Password</label>
+          <div class="relative">
+            <input id="register-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" class="w-full rounded-xl border border-navy/15 px-4 py-3 pr-12 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+            <button type="button" id="toggle-password-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-navy/40 hover:text-navy" aria-label="Show password" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+          </div>
+          <p id="register-password-error" class="hidden text-xs text-red-600 mt-1" role="alert">Password must be at least 6 characters.</p>
+        </div>
+
+        <div>
+          <label for="register-confirm" class="block text-sm font-semibold text-navy mb-1.5">Confirm password</label>
+          <input id="register-confirm" name="confirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Repeat your password" class="w-full rounded-xl border border-navy/15 px-4 py-3 text-sm focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <p id="register-confirm-error" class="hidden text-xs text-red-600 mt-1" role="alert">Both passwords must match.</p>
+        </div>
+
+        <div>
+          <label class="flex items-start gap-2.5 text-sm text-navy/70">
+            <input id="register-terms" type="checkbox" name="terms" class="mt-0.5 w-4 h-4 rounded border-navy/30 text-coral focus:ring-coral/40" />
+            <span>I agree to the training terms and the <a href="contact.html" class="font-semibold text-coral-dark hover:text-coral">privacy policy</a>.</span>
+          </label>
+          <p id="register-terms-error" class="hidden text-xs text-red-600 mt-1" role="alert">Please accept the terms to continue.</p>
+        </div>
+
+        <button type="submit" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-navy hover:bg-navy-dark px-6 py-3.5 rounded-full transition-colors">
+          Create Account
+          <svg class="rtl-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <p class="mt-8 text-sm text-navy/60 text-center">Already have an account? <a href="login.html" class="font-semibold text-coral-dark hover:text-coral">Sign in</a></p>
+      <a href="index.html" class="mt-4 flex items-center justify-center gap-1.5 text-sm text-navy/50 hover:text-navy">
+        <svg class="rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to main website
+      </a>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script>
+  (function () {
+    "use strict";
+    var toggleBtn = document.getElementById("toggle-password-btn");
+    var passwordInput = document.getElementById("register-password");
+    if (toggleBtn && passwordInput) {
+      toggleBtn.addEventListener("click", function () {
+        var isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        toggleBtn.setAttribute("aria-pressed", String(isPassword));
+        toggleBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+      });
+    }
+
+    var form = document.getElementById("register-form");
+    if (!form) return;
+
+    function show(id, isError) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", !isError);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("register-name");
+      var email = document.getElementById("register-email");
+      var company = document.getElementById("register-company");
+      var teamSize = document.getElementById("register-team-size");
+      var password = document.getElementById("register-password");
+      var confirm = document.getElementById("register-confirm");
+      var terms = document.getElementById("register-terms");
+
+      var nameBad = name.value.trim().length < 2;
+      var emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      var companyBad = company.value.trim().length < 2;
+      var teamBad = !teamSize.value;
+      var passwordBad = password.value.trim().length < 6;
+      var confirmBad = passwordBad || confirm.value !== password.value;
+      var termsBad = !terms.checked;
+
+      show("register-name-error", nameBad);
+      show("register-email-error", emailBad);
+      show("register-company-error", companyBad);
+      show("register-team-size-error", teamBad);
+      show("register-password-error", passwordBad);
+      show("register-confirm-error", confirmBad);
+      show("register-terms-error", termsBad);
+
+      var hasError = nameBad || emailBad || companyBad || teamBad || passwordBad || confirmBad || termsBad;
+      show("register-error", hasError);
+      if (hasError) {
+        var first = form.querySelector("[aria-invalid='true'], input:invalid") || name;
+        if (first && first.focus) first.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(
+          "northbridge_hr_user",
+          JSON.stringify({ name: name.value.trim(), email: email.value.trim(), company: company.value.trim() })
+        );
+      } catch (err) {
+        /* storage unavailable — proceed without persisted name */
+      }
+      window.location.href = "dashboard.html";
+    });
+  })();
+</script>
+</body>
+</html>

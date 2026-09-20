@@ -59,14 +59,13 @@
     </div>
     <div class="flex items-center gap-4">
       <span class="hidden md:inline">Mon–Sat, 9:00 AM–7:00 PM IST</span>
-      <a href="dashboard.html" class="hidden xl:inline-flex items-center gap-1.5 font-semibold text-coral hover:text-white transition-colors">Dashboard</a>
     </div>
   </div>
 </div>
 
 <header id="site-header" class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-navy/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-20 flex items-center justify-between gap-4">
+    <div class="h-20 flex items-center justify-between gap-4 xl:gap-8">
       <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Northbridge Training Group — home">
         <img src="assets/images/logo-icon.png" alt="Northbridge Training Group" class="w-11 h-11 rounded-xl object-contain" />
         <span class="flex flex-col leading-tight">
@@ -75,7 +74,7 @@
         </span>
       </a>
 
-      <nav aria-label="Primary" class="hidden xl:flex items-center gap-6">
+      <nav aria-label="Primary" class="site-nav hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
         <div class="relative nav-item">
           <button class="flex items-center gap-1 text-sm font-semibold text-navy hover:text-coral transition-colors" data-nav-home-trigger aria-haspopup="true">
             Home
@@ -86,14 +85,17 @@
             <a data-nav-link href="home-2.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream transition-colors">Home 2</a>
           </div>
         </div>
+        <a data-nav-link href="about.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">About</a>
         <a data-nav-link href="programs.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Programs</a>
         <a data-nav-link href="methodology.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Methodology</a>
         <a data-nav-link href="clients.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Clients</a>
-        <a data-nav-link href="customized-training.html" class="text-sm font-semibold text-coral transition-colors">Customized Training</a>
+        <a data-nav-link href="customized-training.html" class="text-sm font-semibold text-coral transition-colors">Trainings</a>
         <a data-nav-link href="contact.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Contact</a>
+        <a data-nav-link href="dashboard.html" class="text-sm font-semibold text-navy hover:text-coral transition-colors">Dashboard</a>
       </nav>
 
-      <div class="hidden xl:flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
         <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <svg data-icon-moon class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1110 3.5a7 7 0 0010 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -101,13 +103,16 @@
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
           <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
-        <a href="dashboard.html" class="text-sm font-semibold text-navy border border-navy/20 hover:border-navy px-4 py-2.5 rounded-full transition-colors">Dashboard</a>
+        <a href="login.html" class="icon-btn" aria-label="Log in" title="Log in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <a href="contact.html#proposal" class="inline-flex items-center whitespace-nowrap text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-4 2xl:px-5 py-2.5 rounded-full transition-colors">Request a Proposal</a>
       </div>
-
       <button id="mobile-menu-btn" class="xl:hidden p-2 text-navy" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
         <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-close hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
+      </div>
     </div>
   </div>
 </header>
@@ -124,6 +129,7 @@
       </button>
     </div>
     <div class="px-4 py-4 flex flex-col gap-1">
+      <a href="contact.html#proposal" class="mb-2 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-4 py-3 rounded-full transition-colors">Request a Proposal</a>
       <div>
         <button class="w-full flex items-center justify-between px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white" data-mobile-submenu-btn aria-expanded="false" aria-controls="mobile-home-panel">
           Home
@@ -134,11 +140,13 @@
           <a data-nav-link href="home-2.html" class="px-3 py-2 text-sm text-navy/80 hover:text-coral">Home 2</a>
         </div>
       </div>
+      <a data-nav-link href="about.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">About</a>
       <a data-nav-link href="programs.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Programs</a>
       <a data-nav-link href="methodology.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Methodology</a>
       <a data-nav-link href="clients.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Clients</a>
-      <a data-nav-link href="customized-training.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Customized Training</a>
+      <a data-nav-link href="customized-training.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Trainings</a>
       <a data-nav-link href="contact.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Contact</a>
+      <a data-nav-link href="dashboard.html" class="px-3 py-3 rounded-xl font-semibold text-navy hover:bg-white">Dashboard</a>
       <div class="flex items-center justify-center gap-3 mt-4">
         <button type="button" data-theme-toggle class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false">
           <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -147,99 +155,120 @@
         <button type="button" data-dir-toggle class="icon-btn" aria-label="Toggle right-to-left layout" aria-pressed="false">
           <span data-dir-label class="text-xs font-bold tracking-wide">LTR</span>
         </button>
-      </div>
-      <div class="mt-3">
-        <a href="dashboard.html" class="block text-center text-sm font-semibold text-navy border border-navy/20 px-4 py-3 rounded-full">Dashboard</a>
+        <a href="login.html" class="icon-btn" aria-label="Log in" title="Log in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
       </div>
     </div>
   </div>
 
 
 <main id="main-content">
-  <!-- PAGE HEADER -->
-  <section class="relative overflow-hidden py-24 lg:py-32">
-    <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=80" alt="" aria-hidden="true" />
-    <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/88 to-navy"></div>
-    <div class="section-blob w-96 h-96 -top-20 -left-20 bg-coral/25" aria-hidden="true"></div>
-    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-      <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-xs text-white/60 mb-4">
-        <a href="index.html" class="hover:text-coral transition-colors">Home</a> <span aria-hidden="true">/</span> <span class="text-white/85">Customized Training</span>
-      </nav>
-      <h1 class="font-display font-semibold text-4xl sm:text-5xl">Built entirely around your organisation</h1>
-      <p class="mt-4 text-white/75 max-w-2xl mx-auto">When off-the-shelf programs aren't enough, we design in-house corporate sessions from the ground up — your competency framework, your scenarios, your calendar.</p>
+  <!-- PAGE HEADER: split hero -->
+  <section class="relative overflow-hidden bg-navy">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-white/60 mb-5">
+          <a href="index.html" class="hover:text-coral transition-colors">Home</a> <span aria-hidden="true">/</span> <span class="text-white/85">Customized Training</span>
+        </nav>
+        <p class="text-xs font-bold uppercase tracking-widest text-coral">In-house training</p>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl mt-3">Training built for your team, at your office</h1>
+        <p class="mt-5 text-white/75 max-w-lg">Your topics, your examples, your dates.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#request" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-coral hover:bg-coral-dark px-6 py-3.5 rounded-full transition-colors">
+            Request a proposal
+            <svg class="rtl-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <img data-fallback fetchpriority="high" class="hero-img w-full aspect-[4/3] rounded-[2rem] object-cover shadow-2xl" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=2000&q=88" alt="Employees taking notes in an in-house workshop" />
+      </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
+  <!-- HOW IT WORKS: photo steps -->
   <section class="py-20 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+      <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">How it works</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Three conversations, one tailored program</h2>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Four simple steps</h2>
       </div>
-      <div class="mt-14 max-w-2xl mx-auto space-y-7">
-        <div class="flex justify-start" data-aos="fade-up">
-          <div class="max-w-sm sm:max-w-md">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="w-7 h-7 rounded-full bg-navy text-white text-xs font-display font-bold flex items-center justify-center shrink-0">01</span>
-              <p class="text-xs font-bold uppercase tracking-widest text-navy/40">Scoping call</p>
-            </div>
-            <div class="bg-white rounded-2xl rounded-tl-sm p-5 shadow-sm border border-navy/5">
-              <p class="text-sm text-navy/80">We learn your team structure, current skill gaps and business priorities for the next 6–12 months.</p>
-            </div>
+      <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <li class="card-hover bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?auto=format&fit=crop&w=700&q=80" alt="Consultant on a video call with an HR team" />
+          <div class="p-6">
+            <span class="w-8 h-8 rounded-full bg-navy text-white text-xs font-display font-bold flex items-center justify-center">01</span>
+            <h3 class="font-display font-semibold text-xl text-navy mt-4">First call</h3>
+            <p class="text-sm text-navy/60 mt-1">We learn what your team needs.</p>
           </div>
-        </div>
-        <div class="flex justify-end" data-aos="fade-up" data-aos-delay="100">
-          <div class="max-w-sm sm:max-w-md text-right">
-            <div class="flex items-center justify-end gap-2 mb-2">
-              <p class="text-xs font-bold uppercase tracking-widest text-navy/40">Curriculum proposal</p>
-              <span class="w-7 h-7 rounded-full bg-navy text-white text-xs font-display font-bold flex items-center justify-center shrink-0">02</span>
-            </div>
-            <div class="bg-navy text-white rounded-2xl rounded-tr-sm p-5 text-left">
-              <p class="text-sm text-white/85">A draft outline with modules, format, timeline and pricing — usually within 5 working days.</p>
-            </div>
+        </li>
+        <li class="card-hover bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="Curriculum proposal being drafted in a notebook beside a laptop" />
+          <div class="p-6">
+            <span class="w-8 h-8 rounded-full bg-navy text-white text-xs font-display font-bold flex items-center justify-center">02</span>
+            <h3 class="font-display font-semibold text-xl text-navy mt-4">Proposal</h3>
+            <p class="text-sm text-navy/60 mt-1">A plan and price in 5 working days.</p>
           </div>
-        </div>
-        <div class="flex justify-start" data-aos="fade-up" data-aos-delay="200">
-          <div class="max-w-sm sm:max-w-md">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="w-7 h-7 rounded-full bg-coral text-white text-xs font-display font-bold flex items-center justify-center shrink-0">03</span>
-              <p class="text-xs font-bold uppercase tracking-widest text-navy/40">Build &amp; deliver</p>
-            </div>
-            <div class="bg-white rounded-2xl rounded-tl-sm p-5 shadow-sm border border-navy/5">
-              <p class="text-sm text-navy/80">We build case studies around your business and schedule batches directly with your HR team.</p>
-            </div>
+        </li>
+        <li class="card-hover bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=80" alt="Training designers planning session content with sticky notes" />
+          <div class="p-6">
+            <span class="w-8 h-8 rounded-full bg-navy text-white text-xs font-display font-bold flex items-center justify-center">03</span>
+            <h3 class="font-display font-semibold text-xl text-navy mt-4">Build</h3>
+            <p class="text-sm text-navy/60 mt-1">Examples taken from your business.</p>
           </div>
-        </div>
-      </div>
+        </li>
+        <li class="card-hover bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <img data-fallback loading="lazy" class="w-full aspect-[4/3] object-cover" src="https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&fit=crop&w=700&q=80" alt="Facilitator mapping ideas on a board at a client office" />
+          <div class="p-6">
+            <span class="w-8 h-8 rounded-full bg-coral text-white text-xs font-display font-bold flex items-center justify-center">04</span>
+            <h3 class="font-display font-semibold text-xl text-navy mt-4">Deliver</h3>
+            <p class="text-sm text-navy/60 mt-1">Sessions at your office, on your dates.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- WHAT WE CUSTOMIZE -->
+  <!-- WHAT WE CUSTOMIZE: image bento -->
   <section class="py-20 lg:py-24 bg-white border-y border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
-      <div data-aos="fade-up">
-        <img data-fallback loading="lazy" class="rounded-[2rem] w-full aspect-[4/3] object-cover shadow-xl" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=80" alt="Facilitator customising a workshop agenda on a whiteboard with an HR team" />
-      </div>
-      <div data-aos="fade-up" data-aos-delay="100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">What we customize</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Nothing about your program is off-the-shelf</h2>
-        <div class="mt-8 grid sm:grid-cols-2 gap-6">
-          <div>
-            <p class="font-semibold text-navy">Audience &amp; level</p>
-            <p class="text-sm text-navy/60 mt-1">From frontline staff to senior leadership, cohorts sized to your org chart.</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Every part fits your business</h2>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 gap-5">
+        <div class="relative rounded-[2rem] overflow-hidden min-h-[16rem]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1100&q=80" alt="Sales figures used to build a real case study" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+            <h3 class="font-display font-semibold text-xl">Case studies</h3>
+            <p class="text-sm text-white/80 mt-1">Built from your real work.</p>
           </div>
-          <div>
-            <p class="font-semibold text-navy">Industry scenarios</p>
-            <p class="text-sm text-navy/60 mt-1">Case studies rebuilt around your sector — banking, retail, logistics and more.</p>
+        </div>
+        <div class="relative rounded-[2rem] overflow-hidden min-h-[16rem]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=700&q=80" alt="Two colleagues practising a client conversation" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+            <h3 class="font-display font-semibold text-xl">Role-plays</h3>
+            <p class="text-sm text-white/80 mt-1">Your customers, your conversations.</p>
           </div>
-          <div>
-            <p class="font-semibold text-navy">Delivery format</p>
-            <p class="text-sm text-navy/60 mt-1">In-person at your office, virtual, or blended across multiple locations.</p>
+        </div>
+        <div class="relative rounded-[2rem] overflow-hidden min-h-[16rem]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80" alt="Training calendar planner open on a desk" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+            <h3 class="font-display font-semibold text-xl">Schedule &amp; location</h3>
+            <p class="text-sm text-white/80 mt-1">Your office, virtual or blended.</p>
           </div>
-          <div>
-            <p class="font-semibold text-navy">Assessment &amp; certification</p>
-            <p class="text-sm text-navy/60 mt-1">Custom completion criteria tracked through your HR Portal dashboard.</p>
+        </div>
+        <div class="relative rounded-[2rem] overflow-hidden min-h-[16rem]">
+          <img data-fallback loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Participants reviewing assessment results together" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+            <h3 class="font-display font-semibold text-xl">Assessments</h3>
+            <p class="text-sm text-white/80 mt-1">You set the pass mark. Track it online.</p>
           </div>
         </div>
       </div>
@@ -247,92 +276,98 @@
   </section>
 
   <!-- SAMPLE ROLLOUT TIMELINE -->
-  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">What to expect</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">A sample 6-week rollout</h2>
-        <p class="mt-4 text-navy/70">Exact timing varies by scope, but most engagements follow this rhythm.</p>
+  <section class="bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-5">
+        <img data-fallback loading="lazy" class="w-full aspect-[4/3] lg:aspect-[4/5] rounded-[2rem] object-cover ring-1 ring-white/15 shadow-2xl" src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=1200&q=85" alt="Client team meeting in a boardroom to plan their training rollout" />
       </div>
-      <div class="mt-14 grid sm:grid-cols-2 md:grid-cols-4 rounded-[2rem] overflow-hidden border border-navy/10" data-aos="fade-up">
-        <div class="relative p-8 bg-cream border-b md:border-b-0 md:border-r border-navy/10 overflow-hidden">
-          <span class="absolute -top-3 -right-1 rtl-mirror-x font-display text-7xl font-bold text-navy/[0.06] select-none" aria-hidden="true">01</span>
-          <p class="relative text-xs font-bold uppercase tracking-widest text-coral-dark">Week 1–2</p>
-          <h3 class="relative font-display font-semibold text-xl text-navy mt-2">Discovery</h3>
-          <p class="relative text-sm text-navy/60 mt-2">Diagnostic surveys, manager interviews and success metrics agreed with your team.</p>
-        </div>
-        <div class="relative p-8 bg-white border-b md:border-b-0 md:border-r border-navy/10 overflow-hidden">
-          <span class="absolute -top-3 -right-1 rtl-mirror-x font-display text-7xl font-bold text-navy/[0.06] select-none" aria-hidden="true">02</span>
-          <p class="relative text-xs font-bold uppercase tracking-widest text-coral-dark">Week 3–4</p>
-          <h3 class="relative font-display font-semibold text-xl text-navy mt-2">Design &amp; build</h3>
-          <p class="relative text-sm text-navy/60 mt-2">Curriculum, case studies and simulations built around your industry context.</p>
-        </div>
-        <div class="relative p-8 bg-cream border-b md:border-b-0 md:border-r border-navy/10 overflow-hidden">
-          <span class="absolute -top-3 -right-1 rtl-mirror-x font-display text-7xl font-bold text-navy/[0.06] select-none" aria-hidden="true">03</span>
-          <p class="relative text-xs font-bold uppercase tracking-widest text-coral-dark">Week 5</p>
-          <h3 class="relative font-display font-semibold text-xl text-navy mt-2">Pilot batch</h3>
-          <p class="relative text-sm text-navy/60 mt-2">A single cohort runs first so we can refine pacing before the full rollout.</p>
-        </div>
-        <div class="relative p-8 bg-navy overflow-hidden">
-          <span class="absolute -top-3 -right-1 rtl-mirror-x font-display text-7xl font-bold text-white/10 select-none" aria-hidden="true">04</span>
-          <p class="relative text-xs font-bold uppercase tracking-widest text-coral">Week 6+</p>
-          <h3 class="relative font-display font-semibold text-xl text-white mt-2">Full rollout</h3>
-          <p class="relative text-sm text-white/70 mt-2">Remaining batches scheduled through the HR Portal, tracked to completion.</p>
+      <div class="lg:col-span-7">
+        <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-coral">Sample rollout</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl mt-4">Live in about six weeks</h2>
+        <p class="mt-4 text-white/70 max-w-md">From first call to your whole team trained.</p>
+        <div class="relative mt-12">
+          <span class="absolute start-[1.375rem] top-3 bottom-3 w-px bg-white/15" aria-hidden="true"></span>
+          <ol class="relative space-y-10">
+          <li class="relative ps-16">
+            <span class="absolute start-0 top-0 w-11 h-11 rounded-full bg-white/10 text-white ring-1 ring-white/25 font-display font-bold text-sm flex items-center justify-center">01</span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Week 1–2</p>
+            <h3 class="font-display font-semibold text-xl text-white mt-1">Discovery</h3>
+            <p class="text-sm text-white/65 mt-1.5 max-w-sm">We meet your team and agree the goals.</p>
+          </li>
+          <li class="relative ps-16">
+            <span class="absolute start-0 top-0 w-11 h-11 rounded-full bg-white/10 text-white ring-1 ring-white/25 font-display font-bold text-sm flex items-center justify-center">02</span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Week 3–4</p>
+            <h3 class="font-display font-semibold text-xl text-white mt-1">Design & build</h3>
+            <p class="text-sm text-white/65 mt-1.5 max-w-sm">We write the course around your work.</p>
+          </li>
+          <li class="relative ps-16">
+            <span class="absolute start-0 top-0 w-11 h-11 rounded-full bg-white/10 text-white ring-1 ring-white/25 font-display font-bold text-sm flex items-center justify-center">03</span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Week 5</p>
+            <h3 class="font-display font-semibold text-xl text-white mt-1">First group</h3>
+            <p class="text-sm text-white/65 mt-1.5 max-w-sm">A pilot batch runs and gives feedback.</p>
+          </li>
+          <li class="relative ps-16">
+            <span class="absolute start-0 top-0 w-11 h-11 rounded-full bg-coral text-navy font-display font-bold text-sm flex items-center justify-center">04</span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Week 6+</p>
+            <h3 class="font-display font-semibold text-xl text-white mt-1">Full rollout</h3>
+            <p class="text-sm text-white/65 mt-1.5 max-w-sm">The rest of your team follows, batch by batch.</p>
+          </li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
   <!-- WHAT YOU'LL RECEIVE -->
-  <section class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+  <section class="py-20 lg:py-28 bg-white border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="lg:order-2">
+        <img data-fallback loading="lazy" class="w-full aspect-[4/3] rounded-[2rem] object-cover shadow-xl" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=80" alt="An HR team working together at a table" />
+      </div>
+      <div class="lg:order-1">
         <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Deliverables</p>
         <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">What you'll receive</h2>
-      </div>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="text-center" data-aos="fade-up">
-          <div class="icon-tile-navy w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h9l5 5v11a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <p class="font-semibold text-navy">Curriculum blueprint</p>
-          <p class="text-sm text-navy/60 mt-1">Full module-by-module outline before delivery begins.</p>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="80">
-          <div class="icon-tile-navy w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V6a2 2 0 012-2h8.5L20 8.5V19.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 16.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <p class="font-semibold text-navy">Facilitator guide</p>
-          <p class="text-sm text-navy/60 mt-1">Session-by-session notes so quality holds across every batch.</p>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="160">
-          <div class="icon-tile-navy w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="font-semibold text-navy">Assessment rubric</p>
-          <p class="text-sm text-navy/60 mt-1">Clear, shared criteria for what "complete" looks like.</p>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="240">
-          <div class="icon-tile-navy w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="font-semibold text-navy">Completion report</p>
-          <p class="text-sm text-navy/60 mt-1">Attendance, scores and the 90-day impact summary for HR records.</p>
-        </div>
+        <ul class="mt-10 grid sm:grid-cols-2 gap-6">
+          <li class="flex items-center gap-4">
+            <span class="icon-tile-navy w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h9l5 5v11a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="font-semibold text-navy">Course plan</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="icon-tile-navy w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V6a2 2 0 012-2h8.5L20 8.5V19.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 16.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="font-semibold text-navy">Trainer notes</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="icon-tile-navy w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="font-semibold text-navy">Scoring guide</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="icon-tile-navy w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="font-semibold text-navy">Completion report</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- REQUEST FORM -->
-  <section class="py-20 lg:py-28">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center" data-aos="fade-up">
+  <section id="request" class="py-20 lg:py-28 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-10 items-start">
+      <div class="lg:col-span-2">
         <p class="text-xs font-bold uppercase tracking-widest text-coral-dark">Start the conversation</p>
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Request a Customized Training Proposal</h2>
-        <p class="mt-4 text-navy/70">Tell us about your team and we'll respond within one business day.</p>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-navy mt-3">Request a custom proposal</h2>
+        <p class="mt-4 text-navy/70">We reply within one business day.</p>
+        <img data-fallback loading="lazy" class="mt-8 w-full aspect-[4/3] rounded-[2rem] object-cover" src="https://images.unsplash.com/photo-1573164574230-db1d5e960238?auto=format&fit=crop&w=900&q=80" alt="Consultant preparing your training plan on a laptop" />
       </div>
 
-      <form data-validate novalidate class="mt-12 bg-white rounded-[2rem] border border-navy/10 p-8 sm:p-10 grid sm:grid-cols-2 gap-6" data-aos="fade-up">
+      <form data-validate novalidate class="lg:col-span-3 bg-white rounded-[2rem] border border-navy/10 p-6 sm:p-10 grid sm:grid-cols-2 gap-6">
         <div class="sm:col-span-2 hidden bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm rounded-xl p-4" data-form-success tabindex="-1">Thank you — your request has been received. Our team will reach out within one business day.</div>
         <div class="sm:col-span-2 hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-4" data-form-error role="alert">Please correct the highlighted fields below.</div>
 
@@ -427,6 +462,7 @@
     <div class="lg:col-span-2">
       <p class="font-semibold text-white mb-4">Company</p>
       <ul class="space-y-3 text-sm">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
         <li><a href="methodology.html" class="hover:text-white">Methodology</a></li>
         <li><a href="clients.html" class="hover:text-white">Clients</a></li>
         <li><a href="customized-training.html" class="hover:text-white">Customized Training</a></li>

@@ -315,14 +315,14 @@
         var program = programOfBatch(emp.batchId);
         var batch = batchById(emp.batchId);
         return (
-          '<tr class="border-b border-navy/10 hover:bg-navy/[0.03]">' +
-          '<td class="py-3 pr-4"><p class="font-semibold text-navy">' + escapeHtml(emp.name) + '</p><p class="text-xs text-navy/60">' + escapeHtml(emp.email) + "</p></td>" +
-          '<td class="py-3 pr-4 text-sm text-navy/80">' + escapeHtml(emp.department) + "</td>" +
-          '<td class="py-3 pr-4 text-sm text-navy/80">' + escapeHtml(program.name) + '<br><span class="text-xs text-navy/50">' + escapeHtml(batch.label) + "</span></td>" +
-          '<td class="py-3 pr-4 w-32"><div class="progress-track h-2 rounded-full overflow-hidden"><div class="h-full bg-[var(--navy)] rounded-full" style="width:' + emp.attendance + '%"></div></div><span class="text-xs text-navy/60">' + emp.attendance + "%</span></td>" +
-          '<td class="py-3 pr-4 w-32"><div class="progress-track h-2 rounded-full overflow-hidden"><div class="h-full bg-[var(--coral)] rounded-full" style="width:' + emp.completion + '%"></div></div><span class="text-xs text-navy/60">' + emp.completion + "%</span></td>" +
-          '<td class="py-3 pr-4">' + statusBadge(emp.status) + "</td>" +
-          '<td class="py-3 pr-2">' +
+          '<tr class="border-b border-navy/10 hover:bg-navy/[0.03] align-middle">' +
+          '<td class="py-3 pr-4" data-label="Employee"><p class="font-semibold text-navy">' + escapeHtml(emp.name) + '</p><p class="text-xs text-navy/60">' + escapeHtml(emp.email) + "</p></td>" +
+          '<td class="py-3 pr-4 text-sm text-navy/80 whitespace-nowrap" data-label="Department">' + escapeHtml(emp.department) + "</td>" +
+          '<td class="py-3 pr-4 text-sm text-navy/80" data-label="Program / Batch">' + escapeHtml(program.name) + '<br><span class="text-xs text-navy/50 whitespace-nowrap">' + escapeHtml(batch.label) + "</span></td>" +
+          '<td class="py-3 pr-4 w-32" data-label="Attendance"><div class="flex items-center gap-2"><div class="progress-track h-2 flex-1 rounded-full overflow-hidden"><div class="h-full bg-[var(--navy)] rounded-full" style="width:' + emp.attendance + '%"></div></div><span class="text-xs text-navy/60 w-9 text-right">' + emp.attendance + "%</span></div></td>" +
+          '<td class="py-3 pr-4 w-32" data-label="Completion"><div class="flex items-center gap-2"><div class="progress-track h-2 flex-1 rounded-full overflow-hidden"><div class="h-full bg-[var(--coral)] rounded-full" style="width:' + emp.completion + '%"></div></div><span class="text-xs text-navy/60 w-9 text-right">' + emp.completion + "%</span></div></td>" +
+          '<td class="py-3 pr-4 whitespace-nowrap" data-label="Status">' + statusBadge(emp.status) + "</td>" +
+          '<td class="py-3 pr-2 whitespace-nowrap" data-label="Certificate">' +
           (emp.status === "Completed"
             ? '<button type="button" class="text-xs font-semibold text-white bg-[var(--navy)] hover:bg-[var(--navy-dark)] px-3 py-1.5 rounded-full" data-certificate-btn data-employee-id="' + emp.id + '">Download</button>'
             : '<span class="text-xs text-navy/40">Not eligible</span>') +
